@@ -1,0 +1,60 @@
+@startuml PD-01_adapter_clases
+title PD-01 Adapter - Integración con Stripe y Revolut
+skinparam classAttributeIconSize 0
+
+class FachadaCobros <<Client>> {
+  + ejecutarTarea(tipo : TipoEjecucion) : void
+}
+
+interface SistemaPagos <<Target>> {
+  + consultarPagos(desde : FechaHora) : List<MovimientoCobro>
+}
+
+class AdaptadorStripe <<Adapter>> {
+  - api : ClienteApiStripe
+  + consultarPagos(desde : FechaHora) : List<MovimientoCobro>
+  - convertir(cargo : CargoStripe) : MovimientoCobro
+}
+
+class AdaptadorRevolut <<Adapter>> {
+  - api : ClienteApiRevolut
+  + consultarPagos(desde : FechaHora) : List<MovimientoCobro>
+  - convertir(t : TransaccionRevolut) : MovimientoCobro
+}
+
+class ClienteApiStripe <<Adaptee>> {
+  + listarCargos(creadoDesde : Long) : List<CargoStripe>
+}
+
+class ClienteApiRevolut <<Adaptee>> {
+  + obtenerTransacciones(desde : String) : List<TransaccionRevolut>
+}
+
+class MovimientoCobro {
+  - fuente : FuenteCobro
+  - idExterno : String
+  - importe : Decimal
+  - fecha : FechaHora
+  - moneda : String
+  - concepto : String
+  - referencia : String
+  + esDuplicado() : Boolean
+}
+
+FachadaCobros ..> SistemaPagos
+SistemaPagos <|.. AdaptadorStripe
+SistemaPagos <|.. AdaptadorRevolut
+AdaptadorStripe ..> ClienteApiStripe : traduce
+AdaptadorRevolut ..> ClienteApiRevolut : traduce
+SistemaPagos ..> MovimientoCobro : notifica
+
+note bottom of ClienteApiStripe
+  Librería externa del proveedor.
+  Importes en céntimos y fechas
+  en segundos (formato de Stripe).
+end note
+note bottom of ClienteApiRevolut
+  Librería externa del proveedor,
+  con su propio formato de datos.
+end note
+@enduml

@@ -1,0 +1,28 @@
+@startuml PD-06_observer_secuencia
+title PD-06 Observer - Un correo de factura rebota (CU-19)
+autonumber
+actor "Proveedor de correo" as PR
+participant "canal : CanalEmail" as AC
+participant "c : Comunicacion" as C
+participant "e : EventoDominio" as E
+participant ":NotificadorUsuarios" as NU
+participant ":GestorIncidencias" as GI
+participant "n : Notificacion" as N
+participant "i : Incidencia" as I
+
+PR -> AC ++ : procesarAviso(idComunicacion, "bounced")
+AC -> C ++ : registrarResultado("REBOTADA")
+C -->> E ** : <<create>> tipo = REBOTE_CORREO
+C -> C : notificar(e)
+loop por cada observador suscrito
+  C -> NU ++ : actualizar(e)
+  NU -->> N ** : <<create>> para el responsable interno del cliente
+  return
+  C -> GI ++ : actualizar(e)
+  GI -->> I ** : <<create>> tipo = ENTREGA
+  return
+end
+return
+deactivate AC
+note over C : Comunicacion no conoce Notificacion ni Incidencia
+@enduml

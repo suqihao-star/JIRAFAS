@@ -1,0 +1,27 @@
+@startuml PD-01_adapter_secuencia
+title PD-01 Adapter - Consulta de pagos en Stripe (CU-16)
+autonumber
+actor "Planificador\n(J3)" as PL
+participant ":FachadaCobros" as FC
+participant "sp : AdaptadorStripe" as AD
+participant "api : ClienteApiStripe" as API
+participant "m : MovimientoCobro" as M
+
+PL -> FC : ejecutarTarea(CONSULTA_PAGOS)
+FC -> AD ++ : consultarPagos(desde = fin de la última consulta)
+note right of FC : FachadaCobros solo conoce SistemaPagos
+AD -> API ++ : listarCargos(desde en segundos)
+return cargos
+loop por cada cargo
+  AD -->> M ** : <<create>> convertir(cargo)
+  note right of AD
+    fuente = STRIPE, idExterno = id del cargo,
+    importe = céntimos / 100 en Decimal (NFR-06)
+  end note
+end
+return List<MovimientoCobro>
+loop por cada movimiento
+  FC -> M ++ : esDuplicado()
+  return falso
+end
+@enduml

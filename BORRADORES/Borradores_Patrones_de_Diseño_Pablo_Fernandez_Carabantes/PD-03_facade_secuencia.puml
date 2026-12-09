@@ -1,0 +1,33 @@
+@startuml PD-03_facade_secuencia
+title PD-03 Facade - Emitir una factura (CU-12, flujo principal)
+autonumber
+actor "Usuario operativo" as UO
+participant ":ApiRest" as API
+participant ":FachadaFacturacion" as FF
+participant "f : Factura" as F
+participant "s : SerieFacturacion" as S
+participant "fab : FabricaCanal" as FAB
+participant "ev : EventoAuditoria" as EV
+
+UO -> API : POST emitir factura
+API -> FF ++ : emitirFactura(idFactura)
+note right of API : la API solo conoce la fachada
+FF -> FF : comprobarAutorizacion(u, f)
+FF -> F ++ : validarDatosFiscales()
+return lista vacía
+FF -> F ++ : detectarCausaRetencion()
+return sin causa
+critical numeración única (factura f)
+  FF -> S ++ : asignarSiguienteNumero()
+  return número
+  FF -> F ++ : emitir()
+  F -> F : generarPDF()
+  return factura emitida
+end
+FF -->> EV ** : <<create>> registrar emisión
+FF -> FAB ++ : enviar(comunicación de la factura)
+note right of FAB : envío según CU-18 (ver PD-04)
+return enviado
+return ResultadoOperacion(correcto)
+API --> UO : factura emitida
+@enduml

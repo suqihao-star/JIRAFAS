@@ -1,0 +1,77 @@
+@startuml PD-03_facade_clases
+title PD-03 Facade - Fachadas de facturación y cobros
+skinparam classAttributeIconSize 0
+left to right direction
+
+class ApiRest <<Client>> {
+  + atenderPeticion(ruta : String, datos : String) : String
+}
+
+package "Bloque C - Facturación" {
+  class FachadaFacturacion <<Facade>> {
+    + generarRecurrentes(periodo : String) : void
+    + emitirFactura(idFactura : Long) : ResultadoOperacion
+    + emitirMensualidad(f : Factura) : ResultadoOperacion
+    + confirmarEmision() : ResultadoOperacion
+    - comprobarAutorizacion(origen : Usuario, f : Factura) : Boolean
+    - obtenerEjecucion(tipo : TipoEjecucion, periodo : String) : EjecucionTarea
+    - obtenerFacturaDelPeriodo(s : Suscripcion, periodo : String, ej : EjecucionTarea) : Factura
+    - buscarDescuentoVigente(c : Cliente, periodo : String) : SolicitudDescuento
+  }
+  class Factura
+  class AprobacionFactura
+  class SerieFacturacion
+}
+
+package "Bloque D - Cobros y comunicaciones" {
+  class FachadaCobros <<Facade>> {
+    + notificarCobro(m : MovimientoCobro) : void
+    + ejecutarTarea(tipo : TipoEjecucion) : void
+    + verMovimientosPendientes() : List<MovimientoCobro>
+    + seleccionarMovimiento(idMovimiento : Long) : MovimientoCobro
+    + asociar(m : MovimientoCobro, facturas : List<Factura>, importes : List<Decimal>) : ResultadoOperacion
+    + revertirConciliacion(idConciliacion : Long, motivo : String) : ResultadoOperacion
+    - descartar(m : MovimientoCobro) : void
+    - buscarFacturaPorReferencia(referencia : String) : Factura
+    - obtenerPersonaDesignada() : Usuario
+    - filtrarPorAmbitoAutorizado(u : Usuario, elementos : List<Object>) : List<Object>
+    - comprobarAsignacion(u : Usuario, c : Cliente) : Boolean
+    - validarImportes(m : MovimientoCobro, facturas : List<Factura>, importes : List<Decimal>) : Boolean
+    - registrarDiferenciaPendiente(m : MovimientoCobro, f : Factura, diferencia : Decimal) : void
+    - buscarConciliacion(idConciliacion : Long) : Conciliacion
+  }
+  interface SistemaPagos
+  class MovimientoCobro
+  class Conciliacion
+  abstract class FabricaCanal
+}
+
+class ResultadoOperacion {
+  - correcto : Boolean
+  - causa : String
+  - idError : String
+}
+class EventoAuditoria
+class EjecucionTarea
+
+note bottom of ApiRest
+  Componente API REST de la arquitectura
+  (punto único de entrada, BR-07). No es
+  una clase del dominio.
+end note
+ApiRest ..> FachadaFacturacion : delega
+ApiRest ..> FachadaCobros : delega
+FachadaFacturacion ..> Factura
+FachadaFacturacion ..> AprobacionFactura
+FachadaFacturacion ..> SerieFacturacion
+FachadaFacturacion ..> EjecucionTarea
+FachadaFacturacion ..> FabricaCanal : envío (CU-18)
+FachadaFacturacion ..> EventoAuditoria
+FachadaFacturacion ..> ResultadoOperacion : devuelve
+FachadaCobros ..> SistemaPagos
+FachadaCobros ..> MovimientoCobro
+FachadaCobros ..> Conciliacion
+FachadaCobros ..> Factura
+FachadaCobros ..> EventoAuditoria
+FachadaCobros ..> ResultadoOperacion : devuelve
+@enduml

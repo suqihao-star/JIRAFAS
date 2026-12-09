@@ -1,0 +1,31 @@
+@startuml PD-02_adapter_correo_secuencia
+title PD-02 Adapter - Envío de una factura por correo y aviso de rebote (CU-18 y CU-19)
+autonumber
+participant "fab : FabricaCanalEmail" as FAB
+participant "canal : CanalEmail" as CE
+participant "api : ClienteApiCorreo" as API
+participant "c : Comunicacion" as C
+actor "Proveedor de correo" as PR
+
+== Envío (CU-18, pasos 3 y 4) ==
+FAB -> CE ++ : enviar(c)
+CE -> CE : convertir(c)
+note right of CE
+  destinatario = c.correoDestinatario,
+  plantilla en el idioma de c, PDF adjunto
+  y el id de c como dato del mensaje
+end note
+CE -> API ++ : enviarMensaje(m)
+return idMensaje
+return true
+note over FAB, C : la comunicación registra ENVIADA (FR-46), como en PD-04.\nSi el proveedor no responde, enviar(c) devuelve false y queda en cola (CU-18 FE-2)
+
+== Aviso de rebote (CU-19, pasos 1 y 2) ==
+PR -> CE ++ : procesarAviso(idComunicacion, "bounced")
+note right of PR : el aviso entra por la capa de integración
+CE -> CE : "bounced" se traduce a REBOTADA
+CE -> C ++ : registrarResultado("REBOTADA")
+note right of C : a partir de aquí sigue como en PD-06 (Observer)
+return
+return
+@enduml

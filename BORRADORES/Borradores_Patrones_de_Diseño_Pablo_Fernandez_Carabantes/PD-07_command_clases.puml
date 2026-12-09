@@ -1,0 +1,60 @@
+@startuml PD-07_command_clases
+title PD-07 Command - Acciones masivas (CU-32)
+skinparam classAttributeIconSize 0
+
+class Administrador <<Client>>
+
+class EjecutorAccionesMasivas <<Invoker>> {
+  + ejecutar(a : AccionMasiva) : void
+  + revertir(a : AccionMasiva) : void
+}
+
+abstract class AccionMasiva <<Command>> {
+  - tipo : String
+  - numeroElementos : Integer
+  - altoImpacto : Boolean
+  - estado : EstadoAccionMasiva
+  + mostrarAlcance() : Integer
+  + {abstract} confirmar() : void
+  + {abstract} revertir() : void
+}
+
+class ReasignarClientes <<ConcreteCommand>> {
+  - responsablesAnteriores : Map<Cliente, UsuarioOperativo>
+  + confirmar() : void
+  + revertir() : void
+}
+
+class EtiquetarClientes <<ConcreteCommand>> {
+  - etiqueta : String
+  + confirmar() : void
+  + revertir() : void
+}
+
+class Cliente <<Receiver>> {
+  - etiquetas : List<String>
+  + cambiarResponsable(u : UsuarioOperativo) : void
+  + etiquetar(e : String) : void
+  + quitarEtiqueta(e : String) : void
+}
+
+class UsuarioOperativo
+class EventoAuditoria
+
+Administrador ..> EjecutorAccionesMasivas : invoca
+EjecutorAccionesMasivas "1" o-- "0..*" AccionMasiva : historial
+AccionMasiva <|-- ReasignarClientes
+AccionMasiva <|-- EtiquetarClientes
+ReasignarClientes "0..*" --> "1..*" Cliente : elementos
+EtiquetarClientes "0..*" --> "1..*" Cliente : elementos
+ReasignarClientes "0..*" --> "1" UsuarioOperativo : nuevoResponsable
+AccionMasiva "0..*" --> "0..1" Administrador : aprobador
+EjecutorAccionesMasivas ..> EventoAuditoria : registra
+
+note right of EjecutorAccionesMasivas
+  ejecutar(a):
+  - selección vacía: no continúa (FE-1)
+  - alto impacto: exige aprobador distinto (FA-2)
+  - si falla a mitad: llama a a.revertir() (FE-3)
+end note
+@enduml
