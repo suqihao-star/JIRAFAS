@@ -1,0 +1,34 @@
+/* Complementos de la implementación sobre la hoja del prototipo (css/app.css, sin cambios). */
+.toast.ok { background: rgba(20, 20, 24, .92); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .split { grid-template-columns: 1fr; } }
+tr.sel td { background: rgba(11, 107, 102, .07); }
+.card.inset { background: rgba(0, 0, 0, .025); box-shadow: none; margin: 12px 0; }
+.dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.dl dt { color: #6b7280; } .dl dd { margin: 0; }
+.totals { display: grid; grid-template-columns: max-content max-content; gap: 4px 20px; justify-content: end; margin: 8px 0 0 auto; }
+.totals dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.totals .tot { font-weight: 700; font-size: 1.05em; }
+.lines input { width: 100%; min-width: 60px; } .lines input.num, input.num { text-align: right; font-variant-numeric: tabular-nums; max-width: 130px; }
+.timeline { list-style: none; padding: 0; margin: 0; } .timeline li { padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.06); }
+.timeline time { color: #6b7280; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.comments { list-style: none; padding: 0; } .comments li { padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,.06); } .comments time { color: #6b7280; font-size: .85em; } .comments p { margin: 4px 0 0; }
+.doc { font-size: .93em; } .doc-h { display: flex; justify-content: space-between; gap: 16px; } .doc-h h3 { margin: 0; }
+.doc-t { width: 100%; border-collapse: collapse; margin: 12px 0; } .doc-t th, .doc-t td { padding: 6px; border-bottom: 1px solid rgba(0,0,0,.08); text-align: left; } .doc-t .r { text-align: right; }
+pre.pdf, .pre { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: .9em; }
+.big { font-size: 2.4em; font-weight: 700; margin: 0; }
+.bar, .hbar .track { display: block; height: 10px; background: rgba(0,0,0,.07); border-radius: 6px; overflow: hidden; }
+.bar span, .hbar .track span { display: block; height: 100%; background: #0b6b66; border-radius: 6px; }
+.hbar { display: grid; grid-template-columns: 120px 1fr max-content; gap: 10px; align-items: center; margin: 8px 0; }
+.li.appr { align-items: flex-start; } .li.appr .btnbar { flex-shrink: 0; } .li.muted { opacity: .7; } small.warn { color: #9a3412; }
+.chip { border: 1px solid rgba(0,0,0,.15); background: #fff; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.star { background: none; border: 0; cursor: pointer; color: #c7c7cc; padding: 2px; } .star.on { color: #f59e0b; } .star.on svg { fill: currentColor; }
+.calc h3 { margin: 12px 0 4px; } .calc p { margin: 4px 0; }
+.row.end { justify-content: space-between; align-items: flex-start; }
+.span2 { grid-column: 1 / -1; }
+.btnbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.btnbar.end { justify-content: flex-end; }
+.li.appr .li-b > * { margin: 1px 0; }
+.li.appr .tipo { align-self: flex-start; }
+.ht + .sub, .sub { margin-bottom: 12px; }
+@media (max-width: 700px) { .btnbar, .btnbar.end { display: grid; } }

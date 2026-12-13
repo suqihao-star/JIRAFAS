@@ -1,0 +1,13 @@
+{
+  "name": "turbine-implementacion",
+  "version": "1.0.0",
+  "description": "Implementación opcional de TurbineH (Entrega 3, grupo Jirafas). Sin dependencias externas.",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
