@@ -26,10 +26,6 @@ En Trello aparecen siglas en lugar de nombres: PFC = Pablo Fernández Carabantes
 
 **Tablero:** [\[enlace al tablero de Trello de la Entrega 3\]](https://trello.com/b/hA6VZlaG/mi-tablero-de-trello)
 
-<!--
-Guarda las capturas en report/evidencias/ con estos nombres (o cambia las rutas).
-En cada captura tienen que verse el Product Backlog, el Sprint Backlog, las tareas, a quién están asignadas y su estado.
--->
 **Sprint Planning:**
 
 ![Tablero en el Sprint Planning](evidencias/sprint-planning.png)
