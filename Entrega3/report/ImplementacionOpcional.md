@@ -3,7 +3,7 @@
 **Proyecto:** TurbineH (Turbine) · **Grupo:** Jirafas · **Entrega 3**  
 **Código:** [`implementacion/`](../implementacion/) · **Instrucciones:** [`implementacion/README.md`](../implementacion/README.md)
 
-La implementación convierte la web de `prototipos/web` en una aplicación que funciona. Tiene las 28 pantallas de [`DisenoInterfaz.md`](DisenoInterfaz.md), las clases del diagrama de clases de la Entrega 2 actualizada y los ocho patrones de [`PatronesDiseno.md`](PatronesDiseno.md). El prototipo de `prototipos/web` no se ha cambiado; sigue siendo el prototipo del que habla el diseño de la interfaz. La implementación reutiliza su hoja de estilos y su aspecto. No sustituye a los artefactos obligatorios.
+La implementación convierte los prototipos en una aplicación que funciona. Tiene las 28 pantallas de [`DisenoInterfaz.md`](DisenoInterfaz.md), las clases del diagrama de clases de la Entrega 2 actualizada y los ocho patrones de [`PatronesDiseno.md`](PatronesDiseno.md). El prototipo de `prototipos/web` no se ha cambiado; sigue siendo el prototipo del que habla el diseño de la interfaz. La implementación reutiliza su hoja de estilos y su aspecto. No sustituye a los artefactos obligatorios.
 
 ## 1. Alcance
 
