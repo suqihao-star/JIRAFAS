@@ -14,3 +14,9 @@ Proyecto de la asignatura **Análisis y Diseño de Aplicaciones** · Grupo A · 
 | Su Qihao | Dev | SQ | suqihao-star, suqihaodev |
 | Pablo Roldán Coll | Dev | PC | perrece1 |
 | Pablo Ferreiro Romero | Dev | PR | pablouser1 |
+
+
+## Descripción
+ 
+Análisis y diseño de un sistema de facturación para Turbineh: gestión de clientes y contactos, suscripciones y tarifas, emisión de facturas, cobros y comunicaciones, seguimiento e informes, y administración del sistema.
+ 
