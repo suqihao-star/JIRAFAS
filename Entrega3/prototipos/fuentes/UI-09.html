@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>UI-09 Solicitar descuento</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,'DejaVu Sans',Arial,sans-serif;font-size:13px;color:#222;background:#fff}
+.app{display:grid;grid-template-columns:200px 1fr;grid-template-rows:52px 1fr;min-height:100vh}
+.top{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:2px solid #555;background:#f4f4f4}
+.logo{flex:none;width:150px;height:30px;border:1.5px dashed #555;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.5px;font-size:12px}
+.gsearch{flex:1;min-width:0;max-width:560px;height:34px;border:1.5px solid #777;border-radius:17px;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;color:#666;background:#fff}
+.gsearch .sph{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sico{flex:none;position:relative;width:12px;height:12px;border:2px solid #555;border-radius:50%;margin-right:2px}
+.sico i{position:absolute;left:9px;top:10px;width:6px;height:2px;background:#555;transform:rotate(45deg)}
+.kbd{flex:none;border:1px solid #999;border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:10px;color:#555;background:#f4f4f4;white-space:nowrap}
+.topr{margin-left:auto;flex:none;display:flex;gap:10px;align-items:center}
+.tbtn{width:32px;height:32px;border:1.5px solid #777;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:#fff}
+.bell{height:32px;border:1.5px solid #777;border-radius:16px;display:flex;align-items:center;gap:6px;padding:0 6px 0 12px;background:#fff;font-weight:600;font-size:12px;white-space:nowrap}
+.bell b{background:#222;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;line-height:16px}
+.bell.on{background:#333;color:#fff;border-color:#333}
+.bell.on b{background:#fff;color:#222}
+.tsep{width:1.5px;height:28px;background:#bbb}
+.user{display:flex;align-items:center;gap:8px;padding:2px 10px 2px 2px;border:1.5px solid #777;border-radius:18px;background:#fff;white-space:nowrap}
+.av{flex:none;width:28px;height:28px;border-radius:50%;background:#555;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.un{display:flex;flex-direction:column;line-height:1.2}
+.un b{font-size:12px}
+.un small{font-size:10px;color:#666}
+.logout{height:32px;display:flex;align-items:center;padding:0 12px;border:1.5px solid #a00;border-radius:4px;color:#a00;font-weight:600;font-size:12px;background:#fff;white-space:nowrap}
+.side{border-right:1.5px solid #999;background:#fafafa;padding:10px 0}
+.side div{padding:8px 16px;color:#333}
+.side .act{background:#ddd;font-weight:700;border-left:4px solid #222}
+.side .sec{font-size:10px;text-transform:uppercase;color:#777;padding:12px 16px 2px;letter-spacing:.6px}
+.side .role{font-size:10px;color:#777}
+.main{padding:16px 22px}
+.crumb{color:#666;font-size:12px;margin-bottom:6px}
+.ht{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ht h1{font-size:20px;margin:0}
+.ht .acts{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-block;border:1.5px solid #444;border-radius:4px;padding:6px 12px;background:#fff;font-weight:600;font-size:12px;white-space:nowrap}
+.btn.p{background:#333;color:#fff;border-color:#333}
+.btn.d{border-color:#a00;color:#a00}
+.btn.l{border:none;text-decoration:underline;padding:6px 4px;font-weight:500}
+.btn.x{opacity:.45}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px}
+th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eee;font-weight:700;font-size:12px}
+tr.sel td{background:#e9e9e9}
+.badge{display:inline-block;border:1.2px solid #555;border-radius:10px;padding:1px 8px;font-size:11px;white-space:nowrap}
+.badge.w{border-style:dashed}
+.badge.e{border-color:#a00;color:#a00}
+.badge.k{background:#333;color:#fff;border-color:#333}
+.alert{border:1.5px solid #555;border-left:6px solid #555;padding:8px 10px;margin:8px 0;background:#f7f7f7}
+.alert.e{border-color:#a00;color:#700;background:#fff5f5}
+.alert.w{border-style:dashed}
+.alert.s{border-left-color:#222}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{border:1.5px solid #888;border-radius:6px;padding:10px 12px;background:#fff}
+.card h3{margin:0 0 8px;font-size:14px}
+.f{margin-bottom:9px}
+.f label{display:block;font-weight:600;font-size:12px;margin-bottom:3px}
+.f .in{border:1.5px solid #777;border-radius:3px;padding:6px 8px;min-height:30px;background:#fff;color:#333}
+.f .in.ph{color:#999}
+.f .in.err{border-color:#a00;border-width:2px}
+.f .msg{font-size:11px;color:#a00;margin-top:2px}
+.f .hint{font-size:11px;color:#666;margin-top:2px}
+.f .in.ta{min-height:64px}
+.f .in.sel:after{content:" \25BE";float:right;color:#555}
+.req:after{content:" *";color:#a00}
+.tabs{display:flex;border-bottom:1.5px solid #777;margin:6px 0 10px}
+.tabs div{padding:7px 14px;border:1.5px solid #999;border-bottom:none;margin-right:4px;background:#f1f1f1;border-radius:4px 4px 0 0;font-size:12px}
+.tabs .on{background:#fff;font-weight:700;border-color:#555;position:relative;top:1.5px}
+.chk{display:inline-block;width:13px;height:13px;border:1.5px solid #555;vertical-align:middle;margin-right:5px;background:#fff}
+.chk.on{background:#333}
+.rad{display:inline-block;width:13px;height:13px;border:1.5px solid #555;border-radius:50%;vertical-align:middle;margin-right:5px}
+.rad.on{background:radial-gradient(#333 45%,#fff 50%)}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#c0392b;color:#fff;font-size:10px;font-weight:700;margin-right:4px;vertical-align:middle;flex:none}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35)}
+.modal{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:640px;background:#fff;border:2px solid #333;border-radius:6px;padding:16px 18px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.modal h2{margin:0 0 10px;font-size:17px}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.kpi{font-size:22px;font-weight:700;margin:4px 0}
+.small{font-size:11px;color:#666}
+.bar{height:10px;background:#ddd;border:1px solid #999;margin:4px 0}
+.bar i{display:block;height:100%;background:#555}
+.chart{height:130px;border:1px solid #aaa;display:flex;align-items:flex-end;gap:10px;padding:8px;background:#fcfcfc}
+.chart i{flex:1;background:#999;border:1px solid #666}
+.tl{border-left:2px solid #777;margin-left:6px;padding-left:12px}
+.tl div{margin-bottom:8px;position:relative}
+.tl div:before{content:"";position:absolute;left:-18px;top:3px;width:9px;height:9px;border-radius:50%;background:#555}
+.steps{display:flex;gap:6px;margin:4px 0 12px}
+.steps div{flex:1;border:1.5px solid #999;padding:6px;text-align:center;font-size:12px;background:#f3f3f3}
+.steps .on{border-color:#222;background:#fff;font-weight:700}
+.steps .ok{background:#e4e4e4}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.pdf{border:1.5px solid #777;background:#fafafa;padding:14px;min-height:300px}
+.pdf .l{height:8px;background:#ccc;margin:7px 0}
+.bg .mk{display:none}
+.note{font-size:10px;color:#777;text-align:right;margin-top:8px}
+.mob{width:390px;border:2px solid #333;border-radius:22px;padding:12px;margin:10px auto;background:#fff}
+.mobtop{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #555;padding-bottom:8px;margin-bottom:8px}
+</style></head><body><div class="app bg"><div class="top"><div class="logo">LOGO TURBINEH</div><div class="gsearch"><span class="sico"><i></i></span><span class="sph">Buscar cliente, NIF, contacto, correo o nº de factura</span><span class="kbd">Ctrl K</span></div><div class="topr"><div class="tbtn">?</div><div class="bell">Avisos<b>1</b></div><div class="tsep"></div><div class="user"><span class="av">AR</span><span class="un"><b>Ana Ruiz</b><small>Usuario operativo</small></span><span>▾</span></div><div class="logout">Cerrar sesión</div></div></div><div class="side"><div class="">Trabajo diario</div><div class="act">Clientes</div><div class="">Facturas</div><div class="">Cobros y conciliación</div><div class="">Incidencias</div><div class="">Informes</div></div><div class="main"><div class="crumb">Clientes / Alfa Renovables S.L.</div><div class="ht"><h1>Alfa Renovables S.L.</h1><div class="acts"><span class="mk">2</span><span class="btn">Editar</span><span class="mk">5</span><span class="btn">Solicitar descuento</span><span class="mk">7</span><span class="btn">Crear incidencia</span><span class="mk">8</span><span class="btn p">Nueva factura puntual</span></div></div>
+<div style="margin:-6px 0 6px"><span class="badge ">ACTIVO</span> NIF B12345678 · España · EUR · Responsable: Ana Ruiz · <span class="badge ">estratégico</span> <span class="badge ">riesgo de cobro</span> ★ favorito <span class="mk">3</span><span class="btn l">+ etiqueta</span></div>
+<span class="mk">1</span><div class="tabs"><div class="on">Resumen</div><div class="">Contactos</div><div class="">Suscripciones</div><div class="">Facturas</div><div class="">Tareas</div><div class="">Línea temporal</div><div class="">Incidencias</div></div>
+<div class="grid2">
+<div class="card"><h3>Suscripciones</h3><table><tr><th>Plan</th><th>Precio</th><th>Estado</th><th></th></tr><tr class=""><td>Plan Pro</td><td>1.000,00 EUR/mes</td><td><span class="badge ">ACTIVA</span></td><td><span class="mk">4</span><span class="btn l">Baja o pausa</span></td></tr></table><div class="small">Excepción comercial: <span class="badge w">PRIMER_MES_GRATIS</span> pendiente de aprobación</div></div>
+<div class="card"><h3>Contactos</h3><table><tr><th>Nombre</th><th>Correo</th><th>Tipo</th><th></th></tr><tr class=""><td>Luis Mora</td><td>pagos@alfa-renovables.es</td><td>Facturación, impagos</td><td><span class="btn l">Editar</span></td></tr><tr class=""><td>Eva Sanz</td><td>eva@alfa-renovables.es</td><td>Contratación</td><td><span class="btn l">Marcar inactivo</span></td></tr></table><span class="mk">6</span><span class="btn l">+ Añadir contacto</span></div>
+<div class="card"><h3>Tareas pendientes</h3><table><tr><th>Tarea</th><th>Fecha prevista</th><th></th></tr><tr class=""><td>Llamar para actualizar contacto de pagos</td><td>09/12</td><td><span class="btn l">Completar</span></td></tr></table><span class="mk">9</span><span class="btn l">+ Añadir tarea</span></div>
+<div class="card"><h3><span class="mk">10</span>Línea temporal (últimos eventos)</h3><div class="tl"><div>07/12 Aviso de impago de F2026-000123 rebotado</div><div>15/11 Cobro 1.210,00 EUR conciliado</div><div>01/11 Factura F2026-000123 emitida</div><div>14/10 Alta del cliente</div></div></div>
+</div><div class="note">Boceto de baja fidelidad. Colores y logotipo definitivos según la identidad corporativa de TurbineH (NFR-05).</div></div></div><div class="ov"></div><div class="modal"><h2>Solicitar descuento</h2><div class="small">Alfa Renovables S.L. · Plan Pro · 1.000,00 EUR/mes</div><br>
+<div class="grid2"><div class="f"><span class="mk">1</span><label class="req" style="display:inline">Tipo de descuento</label><div class="in sel">Porcentaje</div></div><div class="f"><span class="mk">2</span><label class="req" style="display:inline">Valor</label><div class="in">20 %</div></div></div>
+<div class="grid2"><div class="f"><span class="mk">3</span><label class="req" style="display:inline">Fecha de vigencia</label><div class="in">01/01/2027 a 31/03/2027</div></div><div class="f"><label class="" style="display:inline">Aplicar a</label><div class="in sel">Suscripción Plan Pro</div></div></div>
+<div class="f"><span class="mk">4</span><label class="req" style="display:inline">Motivo</label><div class="in ta">Compensación por incidencia de servicio en noviembre</div></div>
+<div class="alert w"><span class="mk">5</span>Este descuento supera el umbral configurado (15 %). Requiere revisión especial y la decisión final puede corresponder al Superadministrador.</div><div class="foot"><span class="mk">7</span><span class="btn">Cancelar</span><span class="mk">6</span><span class="btn p">Enviar solicitud</span></div></div></body></html>
