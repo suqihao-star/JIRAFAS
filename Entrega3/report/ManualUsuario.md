@@ -295,4 +295,4 @@ En la misma ficha (UI-05) se añaden o inactivan contactos, se ponen etiquetas y
 | 4.9 | CU-06, CU-08, CU-09, CU-13, CU-14 FA-3 | UI-10 |
 | 4.10 | CU-14 | UI-14, UI-15 |
 
-El resto de funcionalidades y pantallas del sistema (correspondientes a los casos de uso CU-05, CU-07, CU-21, CU-22, CU-24 a CU-28 y CU-31 a CU-36) se detallan pantalla a pantalla en el **Documento de Diseño de la Interfaz**. Las integraciones automáticas con sistemas externos (CU-37) no requieren intervención del usuario y se especifican en la sección de integraciones de dicho documento.
+El resto de funcionalidades y pantallas del sistema (correspondientes a los casos de uso CU-05, CU-07, CU-21, CU-22, CU-24 a CU-28 y CU-31 a CU-36) se detallan pantalla a pantalla en el **Documento de Diseño de la Interfaz**. Las integraciones con sistemas externos (CU-37) no tienen pantalla, su contrato está en la sección 6 del Documento de Diseño de la Interfaz.
