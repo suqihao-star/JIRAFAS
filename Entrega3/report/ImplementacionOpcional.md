@@ -15,7 +15,7 @@ La aplicación está escrita en JavaScript sin frameworks ni dependencias y tien
 | Presentación | `views/` | Pinta las pantallas UI-01 a UI-28 y llama a las fachadas (`V.F.clientes`, `V.F.facturacion`, `V.F.cobros`, `V.F.seguimiento`, `V.F.administracion`, `V.F.sesion`) | No calcula importes, no aplica reglas de negocio, no usa `localStorage` ni clases del dominio |
 | Aplicación | `src/aplicacion/` | Una fachada por módulo. Comprueba el permiso del perfil (NFR-07), coordina el dominio, registra la auditoría y guarda | No tiene reglas de negocio propias |
 | Dominio | `src/dominio/` | Clases del diagrama de clases con sus reglas (BR-xx) y los patrones | No conoce la interfaz ni el almacenamiento |
-| Almacenamiento | `src/almacenamiento/` | `Almacen` guarda en memoria y serializa; `AlmacenLocal` es **la única clase que usa `localStorage`** | — |
+| Almacenamiento | `src/almacenamiento/` | `Almacen` guarda en memoria y serializa; `AlmacenLocal` es **la única clase que usa `localStorage`** | - |
 
 `Sistema` (`src/aplicacion/Sistema.js`) es la raíz de composición. Crea el almacén, el reloj, los observadores, el ejecutor de acciones masivas, los adaptadores y las fábricas, y los entrega a las fachadas. El navegador y las pruebas en Node cargan los mismos archivos.
 
@@ -56,8 +56,8 @@ Los ocho patrones usan las mismas clases y roles que `PatronesDiseno.md`.
 
 | Pantalla | Nombre | Casos de uso | Perfil mínimo |
 |---|---|---|---|
-| UI-01 | Inicio de sesión | CU-30 (doble factor, bloqueo tras 5 intentos, activación de invitados) | — |
-| UI-02 | Recuperar contraseña | CU-30 FA (enlace simulado, nueva contraseña) | — |
+| UI-01 | Inicio de sesión | CU-30 (doble factor, bloqueo tras 5 intentos, activación de invitados) | - |
+| UI-02 | Recuperar contraseña | CU-30 FA (enlace simulado, nueva contraseña) | - |
 | UI-03 | Trabajo diario | CU-29 | Operativo |
 | UI-04 | Clientes (búsqueda y listado) | CU-15, filtros guardados y favoritos | Operativo |
 | UI-05 | Ficha de cliente | CU-01, CU-04 (contactos, tareas), CU-06 (revisión de tarifa) | Operativo |
@@ -110,7 +110,7 @@ Los cambios se guardan en el `localStorage` del navegador. Desde la ayuda (?) se
 **Ejecutar las pruebas.** Desde `implementacion/`:
 
 ```
-node --test tests/
+node --test
 ```
 
 `npm test` hace lo mismo.
@@ -145,16 +145,16 @@ La salida completa de la última ejecución está en [`implementacion/evidencias
 
 | Caso de uso / requisito | Evidencia de ejecución o prueba | Resultado | Limitaciones |
 |---|---|---|---|
-| NFR-06 importes (CU-01 FA-4, CU-11) | `tests/dinero.test.js`: 0,1 + 0,2 = 0,30 exacto; alta 15/12 → **548,39 EUR**; alta 31/12 → **32,26 EUR**; «sin prorrateo» 0 EUR y 1.000 EUR desde el mes siguiente; «primer mes gratis» no cobra la primera mensualidad; vista previa del alta; captura UI-06 | Correcto | — |
+| NFR-06 importes (CU-01 FA-4, CU-11) | `tests/dinero.test.js`: 0,1 + 0,2 = 0,30 exacto; alta 15/12 -> **548,39 EUR**; alta 31/12 -> **32,26 EUR**; «sin prorrateo» 0 EUR y 1.000 EUR desde el mes siguiente; «primer mes gratis» no cobra la primera mensualidad; vista previa del alta; captura UI-06 | Correcto | - |
 | PD-01 a PD-08 | `tests/patrones.test.js`: una prueba por patrón con las clases y roles de la tabla 1.2 | Correcto | APIs externas simuladas |
 | NFR-07 permisos | `tests/permisos.test.js`: el operativo recibe «Sin permiso» al cambiar la configuración; sin sesión no se accede; el operativo solo ve sus clientes; menú por perfil; BR-12; escalado al Superadministrador (CU-09) | Correcto | Sin más medidas de seguridad, como se indicó |
-| CU-32 acción masiva | `tests/accionesMasivas.test.js`: deshacer el etiquetado y la reasignación; confirmar escribiendo el número de afectados; FA-2 aprobación de alto impacto por otra persona; FE-3 todo o nada; captura UI-25 | Correcto | — |
+| CU-32 acción masiva | `tests/accionesMasivas.test.js`: deshacer el etiquetado y la reasignación; confirmar escribiendo el número de afectados; FA-2 aprobación de alto impacto por otra persona; FE-3 todo o nada; captura UI-25 | Correcto | - |
 | CU-30 | `tests/permisos.test.js`: dominio corporativo, mensaje genérico, bloqueo tras 5 intentos, doble factor | Correcto | Correo de recuperación y código de doble factor simulados |
 | CU-10, CU-12, CU-13 | `tests/casosUso.test.js` y `patrones.test.js` (PD-03): numeración correlativa sin huecos, reintento sin duplicar, FE-1 sin datos fiscales no consume número, retención por importe alto y aprobación por otra persona; capturas UI-12, UI-13 y UI-10 | Correcto | PDF simulado (documento de texto imprimible) |
 | CU-11, CU-05 | `tests/casosUso.test.js`: la generación no duplica (FA-3), respeta pausas (FA-1) y bajas (BR-14); el Planificador genera al avanzar la fecha y activa los inicios futuros | Correcto | Planificador manual (al avanzar la fecha), no programado |
-| CU-16, CU-17 | `tests/casosUso.test.js` y `patrones.test.js` (PD-01): conciliación automática por referencia, FE-1 no se asigna de más, diferencia que abre incidencia, reversión sin borrar; captura UI-16 | Correcto | — |
-| CU-19, CU-25 | `tests/patrones.test.js` (PD-06): un rebote notifica y abre una sola incidencia por factura; las menciones avisan; captura UI-17 | Correcto | — |
-| CU-03 | `tests/casosUso.test.js`: filas válidas, con error y duplicadas; no se confirma con errores; alta tras excluir filas; captura UI-07 | Correcto | — |
+| CU-16, CU-17 | `tests/casosUso.test.js` y `patrones.test.js` (PD-01): conciliación automática por referencia, FE-1 no se asigna de más, diferencia que abre incidencia, reversión sin borrar; captura UI-16 | Correcto | - |
+| CU-19, CU-25 | `tests/patrones.test.js` (PD-06): un rebote notifica y abre una sola incidencia por factura; las menciones avisan; captura UI-17 | Correcto | - |
+| CU-03 | `tests/casosUso.test.js`: filas válidas, con error y duplicadas; no se confirma con errores; alta tras excluir filas; captura UI-07 | Correcto | - |
 | Separación de capas | `tests/arquitectura.test.js`: las vistas no usan `localStorage`, el dominio, el almacén ni el contexto; `localStorage` solo aparece en `Almacen.js`; el dominio no conoce la interfaz | Correcto | Comprobación estática del código fuente |
 | Resto de pantallas (CU-04, 06–09, 14, 15, 18, 20–24, 26–29, 31, 33–35) | Recorrido automático de todas las rutas con los tres perfiles, sin errores; capturas UI-01 a UI-28 | Funcionan con los datos de demostración | Sin pruebas unitarias propias |
 
@@ -183,3 +183,11 @@ La salida completa de la última ejecución está en [`implementacion/evidencias
   - `guardarConfiguracion` no aceptaba cambios parciales.
   - Los datos de demostración daban por pagada una factura de Mareas que debía estar pendiente.
   - Dos cálculos de la interfaz (barras del dashboard y caducidad de informes) se han pasado a la fachada.
+- **Nombres de algunas operaciones de las fachadas.** Las fachadas hacen los mismos pasos y en el mismo orden que las secuencias SEC_03 a SEC_06 de la Entrega 2 actualizada y que los diagramas de PD-01, PD-03, PD-05 y PD-06, pero algunas operaciones tienen otro nombre en el código o estan dentro de otra:
+  - `verMovimientosPendientes()` y `seleccionarMovimiento()` son `listarMovimientos()` y `obtenerMovimiento()` en `FachadaCobros`.
+  - `conciliarPago()` es `_conciliar()`; `buscarFacturaPorReferencia()` y `registrarDiferenciaPendiente()` son `_buscarFacturaPorReferencia()` y `_registrarDiferenciaPendiente()`.
+  - `comprobarAsignacion()`, `filtrarPorAmbitoAutorizado()` y `validarImportes()` se hacen dentro de `asociar()` y `_puedeVer()`; `descartar()` está dentro de `notificarCobro()`.
+  - `comprobarAutorizacion()` se hace al principio de `emitirFactura()`; `emitirMensualidad()` y `confirmarEmision()` son `_emitir()` y `emitirFactura()`.
+  - `buscarDescuentoVigente()` está dentro de `_crearMensualidad()`.
+  - `ejecutarTarea(CONSULTA_PAGOS)` es `Planificador.ejecutarTareasDelDia()`, que llama a `FachadaCobros.consultarPagos()`.
+  - `modificarConfiguracion()` es `FachadaAdministracion.guardarConfiguracion()`, y `NotificadorUsuarios.destinatarios()` está dentro de `actualizar()`.
