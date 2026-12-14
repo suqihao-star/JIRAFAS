@@ -138,7 +138,7 @@ node --test
   - Flujos completos a través de la interfaz: alta con vista previa, emisión bloqueada y emitida, conciliación, aprobación, y acción masiva con deshacer.
   - Las correcciones que salieron de esas comprobaciones están en el apartado 5.
 
-**Revisión humana:** el grupo reviso el codigo y este documentos antes de entregarlos. Se ejecutaron las pruebas, se recorrieron las pantallas dentro de la implentacion con los distintos perfiles. Se comparó con el diagrama de clases.
+**Revisión humana:** el grupo reviso el codigo y este documento antes de entregarlos. Se ejecutaron las pruebas, se recorrieron las pantallas dentro de la implementacion con los distintos perfiles. Se comparó con el diagrama de clases.
 
 ## 4. Coherencia y validación
 La salida completa de la última ejecución está en [`implementacion/evidencias/resultado_pruebas.txt`](../implementacion/evidencias/resultado_pruebas.txt): **42 pruebas, 42 correctas y 0 fallos**. Hay una captura de cada pantalla, en el estado que la explica, en [`implementacion/evidencias/web/`](../implementacion/evidencias/web/) (de `UI-01_…png` a `UI-28_…png`). También hay una captura de la pantalla de permiso denegado para el operativo.
@@ -183,7 +183,7 @@ La salida completa de la última ejecución está en [`implementacion/evidencias
   - `guardarConfiguracion` no aceptaba cambios parciales.
   - Los datos de demostración daban por pagada una factura de Mareas que debía estar pendiente.
   - Dos cálculos de la interfaz (barras del dashboard y caducidad de informes) se han pasado a la fachada.
-- **Nombres de algunas operaciones de las fachadas.** Las fachadas hacen los mismos pasos y en el mismo orden que las secuencias SEC_03 a SEC_06 de la Entrega 2 actualizada y que los diagramas de PD-01, PD-03, PD-05 y PD-06, pero algunas operaciones tienen otro nombre en el código o estan dentro de otra:
+- **Nombres de algunas operaciones.** Las clases hacen los mismos pasos y en el mismo orden que las secuencias SEC_03 a SEC_06 de la Entrega 2 actualizada y que los diagramas de PD-01, PD-03, PD-05, PD-06 y PD-07, pero algunas operaciones tienen otro nombre en el código o estan dentro de otra:
   - `verMovimientosPendientes()` y `seleccionarMovimiento()` son `listarMovimientos()` y `obtenerMovimiento()` en `FachadaCobros`.
   - `conciliarPago()` es `_conciliar()`; `buscarFacturaPorReferencia()` y `registrarDiferenciaPendiente()` son `_buscarFacturaPorReferencia()` y `_registrarDiferenciaPendiente()`.
   - `comprobarAsignacion()`, `filtrarPorAmbitoAutorizado()` y `validarImportes()` se hacen dentro de `asociar()` y `_puedeVer()`; `descartar()` está dentro de `notificarCobro()`.
@@ -191,3 +191,4 @@ La salida completa de la última ejecución está en [`implementacion/evidencias
   - `buscarDescuentoVigente()` está dentro de `_crearMensualidad()`.
   - `ejecutarTarea(CONSULTA_PAGOS)` es `Planificador.ejecutarTareasDelDia()`, que llama a `FachadaCobros.consultarPagos()`.
   - `modificarConfiguracion()` es `FachadaAdministracion.guardarConfiguracion()`, y `NotificadorUsuarios.destinatarios()` está dentro de `actualizar()`.
+  - `EjecutorAccionesMasivas.revertir(a)` es `deshacer()`.    
