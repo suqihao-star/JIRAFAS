@@ -22,9 +22,9 @@ Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 El método de las bolas se gestiona por separado mediante el procedimiento establecido. Sustituir los campos entre corchetes y eliminar los ejemplos e instrucciones que no correspondan. Los ejemplos son ficticios y no constituyen requisitos de Turbine. No inventar funcionalidades: conservar identificadores de entregas anteriores. No se requiere un prototipo ejecutable para documentar la interfaz. Los diagramas de clases y secuencia deben mostrar el diseño concreto, no reproducir sin adaptar los esquemas de teoría.
 
 ## Comprobación antes de entregar
-- [ ] Las pantallas principales y su navegación cubren los casos de uso relevantes, incluidos errores y alternativas.
-- [ ] Los patrones responden a problemas reales y se reflejan en los modelos actualizados.
-- [ ] El manual corresponde a los bocetos y a las funcionalidades especificadas.
-- [ ] Los documentos enlazan los artefactos y los archivos son legibles y accesibles.
-- [ ] Se han registrado los cambios con respecto a entregas anteriores.
-- [ ] Se incluye el informe Scrum.
+- [X] Las pantallas principales y su navegación cubren los casos de uso relevantes, incluidos errores y alternativas.
+- [X] Los patrones responden a problemas reales y se reflejan en los modelos actualizados.
+- [X] El manual corresponde a los bocetos y a las funcionalidades especificadas.
+- [X] Los documentos enlazan los artefactos y los archivos son legibles y accesibles.
+- [X] Se han registrado los cambios con respecto a entregas anteriores.
+- [X] Se incluye el informe Scrum.
