@@ -1,7 +1,6 @@
-# TurbineH · aplicación web de demostración
+# TurbineH - PROTOTIPO WEB INTERACTIVO
 
-Aplicación funcional construida a partir de los bocetos de la Entrega 3 (UI-01 a UI-28 y la versión móvil de UI-03). Está hecha en HTML, CSS y JavaScript, sin dependencias ni servidor.
-
+Prototipo interactivo construido a partir de los bocetos de la Entrega 3 (UI-01 a UI-28 y la versión móvil de UI-03). Está hecho en HTML, CSS y JavaScript, sin dependencias ni servidor. Sirve para recorrer las pantallas con datos de ejemplo; no es la implementación. La implementación opcional, con las capas, las clases del diseño, los patrones y las pruebas, está en implementacion/ y se describe en report/ImplementacionOpcional.md.
 ## Cómo abrirla
 
 Haz doble clic en `web/index.html`, o desde la terminal:
