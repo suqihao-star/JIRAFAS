@@ -214,7 +214,7 @@ Los patrones se han elegido a partir de problemas concretos del diseño de la En
 
 ![PD-07 Command, diagrama de clases](../diagrams/PD-07_command_clases.svg)
 
-**Comportamiento:** el Administrador reasigna dos clientes a otro responsable. El ejecutor pide el alcance y muestra «se modificarán 2 clientes». Tras la confirmación llama a `confirmar()`. El primer cliente cambia de responsable, pero el segundo falla; entonces el ejecutor llama a `revertir()` y el primer cliente recupera su responsable anterior, de modo que ningún cliente queda modificado (FE-3). El diagrama muestra este flujo de error; El diagrama muestra este flujo de error; si todo va bien, se registra un `EventoAuditoria` con los valores anteriores y nuevos. ([fuente](../sources/PD-07_command_secuencia.puml))
+**Comportamiento:** el Administrador reasigna dos clientes a otro responsable. El ejecutor pide el alcance y muestra «se modificarán 2 clientes». Tras la confirmación llama a `confirmar()`. El primer cliente cambia de responsable, pero el segundo falla; entonces el ejecutor llama a `revertir()` y el primer cliente recupera su responsable anterior, de modo que ningún cliente queda modificado (FE-3). El diagrama muestra este flujo de error; si todo va bien, se registra un `EventoAuditoria` con los valores anteriores y nuevos. ([fuente](../sources/PD-07_command_secuencia.puml))
 
 ![PD-07 Command, diagrama de secuencia](../diagrams/PD-07_command_secuencia.svg)
 
