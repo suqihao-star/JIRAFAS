@@ -1,5 +1,5 @@
 # Informe Scrum · Entrega 3
-**Equipo:** Jirafas · **Periodo:** [07/11/2026 – 14/12/2026]
+**Equipo:** Jirafas · **Periodo:** 07/12/2026 – 14/12/2026
 ## 1. Identificación del equipo
 | Nombre y apellidos | Rol |
 |---|---|
