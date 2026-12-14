@@ -1,0 +1,25 @@
+@startuml PD-04_factory_method_secuencia
+title PD-04 Factory Method - Envío de una factura por correo (CU-18)
+autonumber
+participant "c : Comunicacion" as C
+participant "fab : FabricaCanalEmail" as FAB
+participant "canal : CanalEmail" as CE
+
+[-> C ++ : enviar()
+note left of C : al enviar la factura (CU-18)
+note right of C : c.canal = EMAIL, así que su fábrica es FabricaCanalEmail
+C -> FAB ++ : enviar(c)
+FAB -> FAB ++ : crearCanal()
+FAB -->> CE ** : <<create>>
+deactivate FAB
+FAB -> CE ++ : enviar(c)
+return enviado : Boolean
+return enviado
+alt enviado
+  C -> C : registrarResultado("ENVIADA")
+else no enviado (CU-18 FE-2)
+  C -> C : registrarResultado("EN_COLA")
+end
+[<-- C
+deactivate C
+@enduml
