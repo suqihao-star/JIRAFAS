@@ -1,0 +1,28 @@
+@startuml navegacion_facturacion
+title Modelo de navegación: facturas, emisión y operaciones sobre una factura
+hide empty description
+
+state "UI-11 Facturas" as UI11
+state "UI-12 Borrador de factura" as UI12
+state "UI-13 Vista previa y emisión" as UI13
+state "UI-14 Detalle de factura" as UI14
+state "UI-15 Rectificar, anular o declarar incobrable (diálogo)" as UI15 
+state "UI-06 Formulario de cliente" as UI06
+state "UI-17 Incidencias" as UI17
+
+[*] --> UI11
+UI11 --> UI12 : Nuevo borrador / abrir borrador
+UI11 --> UI14 : Abrir factura emitida
+UI12 --> UI12 : Guardar [líneas incorrectas] / marcar celdas\nGuardar [modificado por otro usuario] / mostrar conflicto
+UI12 --> UI13 : Vista previa y emitir
+UI12 --> UI11 : Eliminar borrador [nunca emitido] o salir
+UI13 --> UI12 : Volver al borrador
+UI13 --> UI06 : Completar en la ficha [falta dato fiscal]
+UI13 --> UI14 : Confirmar emisión\n[sin retención] / emitida y enviada\n[cambio sensible] / retenida para aprobación\n[fallo del PDF o del envío] / mismo número, se reintenta
+
+UI14 --> UI14 : Reenviar comunicación\nSuspender o reanudar recordatorios [motivo y fecha]
+UI14 --> UI15 : Rectificar, anular o declarar incobrable [Administrador]
+UI15 --> UI14 : Confirmar [sin aprobación adicional]\nEnviar a aprobación [regla económica] / pendiente\nCancelar
+UI14 --> UI17 : Crear incidencia
+UI17 --> UI14 : Abrir factura relacionada
+@enduml

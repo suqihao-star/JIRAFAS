@@ -1,0 +1,26 @@
+@startuml navegacion_aprobaciones_cobros
+title Modelo de navegación: aprobaciones, cobros e incidencias
+hide empty description
+
+state "UI-03 Trabajo diario" as UI03
+state "UI-18 Notificaciones" as UI18
+state "UI-10 Aprobaciones" as UI10
+state "UI-16 Cobros y conciliación" as UI16
+state "UI-17 Incidencias" as UI17
+state "UI-14 Detalle de factura" as UI14
+state "UI-05 Ficha de cliente" as UI05
+UI03 --> UI10 : Aprobaciones pendientes [Administrador]
+UI18 --> UI10 : Abrir aviso de aprobación
+UI03 --> UI16 : Conciliar un pago pendiente
+UI03 --> UI17 : Ver incidencia de entrega
+UI18 --> UI17 : Abrir aviso de rebote o mención
+UI10 --> UI10 : Aprobar, rechazar, condicionar o pedir información\nEscalar [supera el umbral] / pasa a «Escaladas»\nDecidir [ya resuelta o autoaprobación] / aviso
+UI10 --> UI14 : Abrir factura retenida
+
+UI16 --> UI16 : Asociar [importes válidos] / PAGADA o PARCIALMENTE_CONCILIADA\nAsociar [importe superior] / dejar diferencia pendiente\nDeshacer conciliación [motivo]
+UI16 --> UI14 : Abrir factura
+
+UI17 --> UI17 : Reenviar comunicación [contacto válido]\nReenvío rebota otra vez / sigue abierta\nCerrar sin reenviar [comentario]
+UI17 --> UI05 : Añadir contacto [sin contacto válido]
+UI17 --> UI14 : Abrir factura relacionada
+@enduml

@@ -1,0 +1,32 @@
+@startuml navegacion_general
+title Modelo de navegación general (acceso y menú según el rol)
+hide empty description
+state "UI-01 Inicio de sesión" as UI01
+state "UI-02 Recuperar contraseña" as UI02
+state "UI-03 Trabajo diario" as UI03
+state "UI-18 Notificaciones" as UI18
+
+state "Menú lateral (según el rol)" as MENU {
+  state "Todos los perfiles" as M1 : UI-04 Clientes\nUI-11 Facturas\nUI-16 Cobros y conciliación\nUI-17 Incidencias\nUI-19 Informes
+  state "Administrador y superior" as M2 : UI-10 Aprobaciones\nUI-20 Dashboard\nUI-21 Objetivos y centros de coste\nUI-22 Alertas\nUI-23 Plantillas\nUI-24 Usuarios\nUI-26 Monitorización
+  state "Solo Superadministrador" as M3 : UI-27 Auditoría\nUI-28 Configuración
+}
+[*] --> UI01
+UI01 --> UI03 : Entrar [credenciales válidas, cuenta activa]
+UI01 --> UI01 : Entrar [credenciales incorrectas] / mensaje genérico\nEntrar [demasiados intentos] / bloqueo temporal
+UI01 --> UI02 : He olvidado mi contraseña
+UI02 --> UI01 : Guardar contraseña [enlace válido]
+UI02 --> UI02 : Abrir enlace [caducado] / pedir otro
+UI02 --> UI01 : Volver al inicio de sesión
+
+UI03 --> MENU : Elegir opción del menú
+MENU --> UI03 : Trabajo diario
+UI03 --> UI18 : Botón «Avisos»
+UI18 --> UI03 : Volver
+UI03 --> MENU : Acceso directo de un asunto\n[autorizado] / abre la pantalla del elemento
+UI03 --> UI03 : Acceso directo [sin acceso o ya resuelto] / aviso
+MENU --> MENU : Ruta no permitida para el rol / «Sin permiso» y vuelta a UI-03
+
+UI03 --> UI01 : Cerrar sesión
+MENU --> UI01 : Sesión caducada o cuenta desactivada
+@enduml
