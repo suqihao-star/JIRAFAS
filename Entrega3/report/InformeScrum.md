@@ -22,7 +22,7 @@
 | 14/12/2026 | 10:00 | 20 min | Todos los integrantes | Sprint Review y Retrospective; revisión final del repositorio | Entrega el 14/12 |
 
 ## 3. Estado del Product Backlog y tablero
-En Trello aparecen siglas en lugar de nombres: PFC = Pablo Fernández Carabantes, E = Carlos «Emérito» López Lovera, JC = Juan Romero Cobos, LS = Laura Santiago Medina, AR = Andrés Felipe Jaramillo Ranzini, SQ = Su Qihao, PC = Pablo Roldán Coll, PR = Pablo Ferreiro Romero.
+En Trello aparecen siglas en lugar de nombres: PFC = Pablo Fernández Carabantes, E = Carlos «Emérito» López Lovera, JC = Juan Romero Cobos, LS = Laura Santiago Medina, AR = Andrés Felipe Jaramillo Ranzini, QS = Su Qihao, PC = Pablo Roldán Coll, PR = Pablo Ferreiro Romero.
 
 **Tablero:** [\[enlace al tablero de Trello de la Entrega 3\]](https://trello.com/b/hA6VZlaG/mi-tablero-de-trello)
 
