@@ -21,7 +21,7 @@
   V.mes = (ym) => (ym ? V.MESES[Number(ym.slice(5, 7)) - 1].replace(/^./, (c) => c.toUpperCase()) + ' ' + ym.slice(0, 4) : '');
   V.iniciales = (n) => String(n || '?').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   /** Dinero → texto. El importe ya viene calculado del dominio (clase Dinero, céntimos enteros). */
-  V.din = (d, moneda = false) => (d ? (moneda ? d.conMoneda() : d.formatear()) : '—');
+  V.din = (d, moneda = true) => (d ? (moneda ? d.conMoneda() : d.formatear()) : '—');
   V.texto = (s) => { const t = String(s || '').toLowerCase().replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
 
   V.descargar = (nombre, contenido, mime = 'text/plain;charset=utf-8') => {
