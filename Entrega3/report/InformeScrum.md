@@ -44,10 +44,10 @@ Etiquetas usadas en la Entrega 2: diagrama, documentación, revisión, gestión.
 | Tarea | Responsable | Milestone | Prioridad | Etiqueta de tipo | Descripción si necesaria | Estado |
 |---|---|---|---|---|---|---|
 | Revisar el informe de la Entrega 2 | Todos los integrantes | Entrega 3 | Alta | revisión | Comprobación punto por punto del informe contra lo entregado | COMPLETADO |
-| Patrones de diseño (clases) | Pablo Fernández Carabantes | Entrega 3 | Alta | diagrama | PatronesDiseno.md y diagramas de clases de los 8 patrones | COMPLETADO |
+| Actualizar el diagrama de clases y las secuencias de la Entrega 2 | Pablo Fernández Carabantes y Juan Romero Cobos | Entrega 3 | Alta | diagrama | entrega2_updated/ y cambios_entrega2.md | COMPLETADO |
+| Patrones de diseño clases | Pablo Fernández Carabantes | Entrega 3 | Alta | diagrama | PatronesDiseno.md y diagramas de clases de los 8 patrones | COMPLETADO |
 | Patrones de diseño de secuencia | Juan Romero Cobos y Laura Santiago Medina | Entrega 3 | Alta | diagrama | Diagramas de secuencia de los patrones | COMPLETADO |
 | Puesta en común y validación de patrones de diseño (clases y secuencia) | Todos los integrantes | Entrega 3 | Media | revisión | Revisión en grupo de los diagramas de patrones | COMPLETADO |
-| Actualizar el diagrama de clases y las secuencias de la Entrega 2 | Pablo Fernández Carabantes y Juan Romero Cobos | Entrega 3 | Alta | diagrama | entrega2_updated/ y cambios_entrega2.md | COMPLETADO |
 | Interfaz de usuario | Andrés Felipe Jaramillo Ranzini | Entrega 3 | Alta | diseño | DisenoInterfaz.md | COMPLETADO |
 | Diagramas de navegación | Pablo Fernández Carabantes y Juan Romero Cobos | Entrega 3 | Media | diagrama | Realización de los diagramas de navegacion | COMPLETADO |
 | Prototipos | Su Qihao y Pablo Roldán Coll | Entrega 3 | Alta | diseño | Carpeta prototipos/: bocetos UI-01 a UI-28 | COMPLETADO |
