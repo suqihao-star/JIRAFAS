@@ -11,7 +11,7 @@ Va dirigida al personal de TurbineH, con tres perfiles:
 
 En cada operación se indica quién puede hacerla.
 
-Este manual recoge las **operaciones principales** del día a día; el resto de pantallas (importación CSV, plantillas, alertas, usuarios, informes, configuración...) se describen en `DisenoInterfaz.md`. Describe el **diseño** de la interfaz de la Entrega 3: las pantallas que se muestran son bocetos de baja fidelidad (carpeta `prototipos/`) y los datos que aparecen son de ejemplo. Los nombres de las pantallas (UI-01, UI-02...) son los del documento de diseño de la interfaz. Algunas tareas las hace el sistema solo, sin que nadie tenga que intervenir: la facturación mensual el día 1, los recordatorios de pago, la recepción de cobros de Stripe y Revolut y el envío de las facturas por correo. En este manual se explica dónde ver su resultado.
+Este manual recoge las **operaciones principales** del día a día; el resto de pantallas y configuraciones avanzadas (importación CSV, plantillas, alertas, usuarios, informes, configuración...) se detallan en el **Documento de Diseño de la Interfaz**. Las pantallas que se ilustran en esta guía corresponden a bocetos preliminares con datos de ejemplo, y sus identificadores (UI-01, UI-02...) coinciden con los de dicho documento. Algunas tareas las realiza el sistema de forma automática sin intervención manual: la facturación mensual el día 1, los recordatorios de pago, la recepción de cobros de Stripe y Revolut y el envío de las facturas por correo. En este manual se explica dónde consultar su resultado.
 
 ## 2. Primer acceso
 - **Requisitos:** un navegador actualizado en ordenador, tablet o móvil (Android o iOS) y una cuenta corporativa de TurbineH. La dirección web de la aplicación la facilita TurbineH.
@@ -295,4 +295,4 @@ En la misma ficha (UI-05) se añaden o inactivan contactos, se ponen etiquetas y
 | 4.9 | CU-06, CU-08, CU-09, CU-13, CU-14 FA-3 | UI-10 |
 | 4.10 | CU-14 | UI-14, UI-15 |
 
-El resto de casos de uso con pantalla (CU-05, CU-07, CU-21, CU-22, CU-24 a CU-28 y CU-31 a CU-36) se especifican pantalla a pantalla en `DisenoInterfaz.md`. CU-37 no tiene manual porque lo usa un sistema externo; su contrato está en la sección 6 de ese documento.
+El resto de funcionalidades y pantallas del sistema (correspondientes a los casos de uso CU-05, CU-07, CU-21, CU-22, CU-24 a CU-28 y CU-31 a CU-36) se detallan pantalla a pantalla en el **Documento de Diseño de la Interfaz**. Las integraciones automáticas con sistemas externos (CU-37) no requieren intervención del usuario y se especifican en la sección de integraciones de dicho documento.
