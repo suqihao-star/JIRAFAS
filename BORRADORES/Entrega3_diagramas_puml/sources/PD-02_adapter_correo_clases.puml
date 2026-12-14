@@ -1,0 +1,49 @@
+@startuml PD-02_adapter_correo_clases
+title PD-02 Adapter - Envío de correos y avisos del proveedor de correo
+skinparam classAttributeIconSize 0
+
+abstract class FabricaCanal <<Client>> {
+  + {abstract} crearCanal() : CanalEnvio
+  + enviar(c : Comunicacion) : Boolean
+}
+
+interface CanalEnvio <<Target>> {
+  + enviar(c : Comunicacion) : Boolean
+}
+
+class CanalEmail <<Adapter>> {
+  - api : ClienteApiCorreo
+  + enviar(c : Comunicacion) : Boolean
+  + procesarAviso(idComunicacion : Long, estado : String) : void
+  - convertir(c : Comunicacion) : MensajeCorreo
+}
+
+class ClienteApiCorreo <<Adaptee>> {
+  + enviarMensaje(m : MensajeCorreo) : String
+}
+
+class Comunicacion {
+  - canal : CanalComunicacion
+  - idioma : String
+  - estado : EstadoComunicacion
+  - correoDestinatario : String
+  + registrarResultado(resultado : String) : void
+}
+
+FabricaCanal ..> CanalEnvio : crea
+CanalEnvio <|.. CanalEmail
+CanalEmail ..> ClienteApiCorreo : traduce
+CanalEmail ..> Comunicacion : registra el aviso
+
+note right of CanalEmail
+  enviar(c): m = convertir(c)
+             api.enviarMensaje(m)
+  procesarAviso: "delivered" pasa a ENTREGADA,
+                 "bounced" pasa a REBOTADA
+end note
+note bottom of ClienteApiCorreo
+  Librería externa del proveedor de
+  correo, con su propio formato de
+  mensaje y sus propios estados.
+end note
+@enduml

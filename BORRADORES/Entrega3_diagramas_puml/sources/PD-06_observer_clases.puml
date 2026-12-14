@@ -1,0 +1,69 @@
+@startuml PD-06_observer_clases
+title PD-06 Observer - Avisos por rebotes de correo y menciones
+skinparam classAttributeIconSize 0
+
+abstract class SujetoObservable <<Subject>> {
+  + suscribir(o : ObservadorEvento) : void
+  + retirar(o : ObservadorEvento) : void
+  # notificar(e : EventoDominio) : void
+}
+
+interface ObservadorEvento <<Observer>> {
+  + actualizar(e : EventoDominio) : void
+}
+
+class Comunicacion <<ConcreteSubject>> {
+  - estado : EstadoComunicacion
+  + registrarResultado(resultado : String) : void
+}
+
+class Comentario <<ConcreteSubject>> {
+  - texto : String
+  - fecha : FechaHora
+}
+
+class NotificadorUsuarios <<ConcreteObserver>> {
+  + actualizar(e : EventoDominio) : void
+  - destinatarios(e : EventoDominio) : List<Usuario>
+}
+
+class GestorIncidencias <<ConcreteObserver>> {
+  + actualizar(e : EventoDominio) : void
+}
+
+class EventoDominio {
+  - tipo : TipoEvento
+  - entidad : String
+  - idEntidad : Long
+  - fecha : FechaHora
+}
+
+enum TipoEvento {
+  REBOTE_CORREO
+  MENCION
+}
+
+class Notificacion
+class Incidencia
+
+SujetoObservable <|-- Comunicacion
+SujetoObservable <|-- Comentario
+SujetoObservable "1" o-- "0..*" ObservadorEvento : observadores
+ObservadorEvento <|.. NotificadorUsuarios
+ObservadorEvento <|.. GestorIncidencias
+SujetoObservable ..> EventoDominio : notifica
+EventoDominio ..> TipoEvento
+NotificadorUsuarios ..> Notificacion : crea
+GestorIncidencias ..> Incidencia : crea
+
+note bottom of NotificadorUsuarios
+  Avisa al responsable interno del cliente
+  o al usuario mencionado, según sus
+  preferencias de notificación (FR-24, FR-36).
+end note
+note bottom of GestorIncidencias
+  Ante un rebote abre una incidencia
+  de tipo ENTREGA (CU-19 incluye CU-25).
+  Ignora los eventos de mención.
+end note
+@enduml

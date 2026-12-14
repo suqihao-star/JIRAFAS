@@ -1,0 +1,79 @@
+@startuml NAV-01_navegacion_general
+title NAV-01 Navegación general: sesión, menú según el perfil y elementos comunes
+hide empty description
+skinparam state {
+  BackgroundColor<<grupo>> #F4F6FA
+}
+
+state "UI-01 Inicio de sesión" as UI01
+UI01 : Entrar [credenciales incorrectas] / muestra los intentos restantes
+UI01 : Entrar [5.º intento fallido] / bloqueo temporal de la cuenta
+UI01 : Entrar [doble factor activado] / pide el código de 6 dígitos
+state "UI-02 Recuperar contraseña" as UI02
+UI02 : Enviar enlace / aviso neutro («si el correo corresponde a una cuenta activa…»)
+UI02 : Guardar contraseña [no coinciden o menos de 12 caracteres] / error en el campo
+UI02 : abrir enlace [caducado] / «El enlace ha caducado. Solicita uno nuevo.»
+
+[*] --> UI01
+UI01 --> UI02 : He olvidado mi contraseña
+UI02 --> UI01 : Volver al inicio de sesión
+UI02 --> UI01 : Guardar contraseña [válida]\n/ «Contraseña cambiada»
+UI01 --> APP : Entrar [credenciales y\ncódigo válidos]
+
+state "Aplicación con sesión iniciada" as APP {
+  state "UI-03 Trabajo diario\n(pantalla de inicio)" as UI03
+  state "UI-18 Notificaciones" as UI18
+  state "opción del\nmenú lateral" as DEST <<choice>>
+
+  state "Operación (todos los perfiles)" as OP <<grupo>> {
+    state "UI-04 Clientes" as M04
+    state "UI-11 Facturas" as M11
+    state "UI-16 Cobros y conciliación" as M16
+    state "UI-17 Incidencias" as M17
+    state "UI-19 Informes" as M19
+    M04 -[hidden]down-> M11
+    M11 -[hidden]down-> M16
+    M16 -[hidden]down-> M17
+    M17 -[hidden]down-> M19
+  }
+  state "Administración (Administrador y Superadministrador)" as ADM <<grupo>> {
+    state "UI-10 Aprobaciones" as M10
+    state "UI-20 Dashboard" as M20
+    state "UI-21 Objetivos y centros de coste" as M21
+    state "UI-22 Alertas" as M22
+    state "UI-23 Plantillas" as M23
+    state "UI-24 Usuarios" as M24
+    state "UI-26 Monitorización" as M26
+    M10 -[hidden]down-> M20
+    M20 -[hidden]down-> M21
+    M21 -[hidden]down-> M22
+    M22 -[hidden]down-> M23
+    M23 -[hidden]down-> M24
+    M24 -[hidden]down-> M26
+  }
+  state "Sistema (solo Superadministrador)" as SIS <<grupo>> {
+    state "UI-27 Auditoría" as M27
+    state "UI-28 Configuración" as M28
+    M27 -[hidden]down-> M28
+  }
+
+  [*] --> UI03
+  UI03 --> DEST : elige una opción
+  DEST --> OP : [Operación]
+  DEST --> ADM : [Administración y perfil\nAdministrador o superior]
+  DEST --> SIS : [Sistema y perfil\nSuperadministrador]
+  UI03 --> UI18 : Avisos
+  UI18 --> UI03 : Trabajo diario
+}
+
+APP --> UI01 : Cerrar sesión /\nsesión caducada
+
+note bottom of APP
+  El menú lateral y la barra superior (buscador, Avisos y Cerrar sesión) están en todas las pantallas
+  salvo en los diálogos UI-08, UI-09, UI-15 y UI-25, así que la elección del menú, Avisos y
+  Cerrar sesión valen desde cualquier pantalla de la aplicación, no solo desde UI-03.
+  Los encabezados «Administración» y «Sistema» no se muestran a los perfiles sin esas opciones;
+  si se abre por enlace una pantalla sin permiso, se muestra «Permiso denegado» sin ejecutar nada.
+  Detalle de cada zona: NAV-02 (clientes), NAV-03 (facturación y cobros) y NAV-04 (administración).
+end note
+@enduml

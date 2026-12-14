@@ -1,0 +1,80 @@
+@startuml NAV-03_navegacion_facturacion_cobros
+title NAV-03 Navegación: facturación, cobros, incidencias y notificaciones (CU-10, 12, 14, 15, 17, 18, 19, 21, 23, 25)
+hide empty description
+skinparam state {
+  BackgroundColor<<diálogo>> #FFF6D5
+  BackgroundColor<<otro diagrama>> #FFFFFF
+}
+
+state "UI-11 Facturas (listado)" as UI11
+UI11 : Buscar o filtrar / actualiza el listado
+UI11 : Guardar filtro / lo guarda
+UI11 : ⤓ / descarga el PDF
+
+state "UI-12 Borrador de factura" as UI12
+UI12 : + Añadir línea / recalcula los totales
+UI12 : Guardar borrador / lo guarda sin número
+
+state "UI-13 Vista previa y emisión" as UI13
+UI13 : Confirmar emisión [faltan datos fiscales] / bloquea la emisión sin numerar
+
+state "UI-14 Detalle de factura" as UI14
+UI14 : Descargar PDF / descarga el documento
+UI14 : Reenviar / nueva comunicación de la factura
+UI14 : Suspender recordatorios / pide motivo y fecha de revisión
+UI14 : Reanudar recordatorios [suspensión vigente] / se reactivan
+
+state "UI-15 Rectificar, anular o\ndeclarar incobrable" as UI15 <<diálogo>>
+UI15 : Enviar a aprobación [sin motivo] / error en el campo
+
+state "UI-16 Cobros y conciliación" as UI16
+UI16 : Asociar [lo asignado supera lo adeudado] / avisa y no marca la factura pagada de más
+UI16 : Dejar diferencia pendiente / la diferencia queda pendiente de revisión
+UI16 : Asociar [importes válidos] / conciliación confirmada
+UI16 : Deshacer (Conciliaciones realizadas) / pide motivo y no borra el registro
+
+state "UI-17 Incidencias" as UI17
+UI17 : Nueva incidencia / la crea
+UI17 : Reenviar comunicación [destinatario corregido] / nueva comunicación
+UI17 : Cerrar sin reenviar / incidencia cerrada
+UI17 : Publicar comentario / avisa a los usuarios @mencionados
+
+state "UI-18 Notificaciones" as UI18
+UI18 : Marcar como leída / Marcar como resuelta / cambia su estado
+UI18 : Guardar preferencias / guarda la forma de recepción
+
+state "UI-05 Ficha de cliente (NAV-02)" as X05 <<otro diagrama>>
+state "UI-06 Formulario de cliente (NAV-02)" as X06 <<otro diagrama>>
+state "UI-10 Aprobaciones (NAV-04)" as X10 <<otro diagrama>>
+
+state "menú lateral\n(NAV-01)" as MENU <<choice>>
+[*] --> MENU
+MENU --> UI11 : [Facturas]
+MENU --> UI16 : [Cobros y conciliación]
+MENU --> UI17 : [Incidencias]
+[*] --> UI18 : Avisos (barra superior)
+
+X05 --> UI12 : Nueva factura puntual
+UI11 --> UI12 : Nuevo borrador
+UI11 --> UI12 : seleccionar factura [BORRADOR]
+UI11 --> UI14 : seleccionar factura [emitida]
+
+UI12 --> UI13 : Vista previa y emitir
+UI12 --> UI11 : Eliminar borrador
+
+UI13 --> UI12 : Volver al borrador
+UI13 --> X06 : Completar en la ficha\n[faltan datos fiscales]
+UI13 --> UI14 : Confirmar emisión [comprobaciones correctas]\n/ número, PDF y envío; queda RETENIDA\npendiente de aprobación si hay causa (CU-13)
+
+UI14 --> UI15 : Rectificar, anular o declarar\nincobrable [Administrador]
+UI14 --> UI17 : Crear incidencia
+UI15 --> UI14 : Enviar a aprobación [con motivo]\n/ pendiente, sin efecto hasta aprobarse
+UI15 --> UI14 : Cancelar
+
+UI16 --> UI14 : seleccionar factura
+
+UI18 --> UI17 : Abrir [aviso de rebote o mención]
+UI18 --> X10 : Abrir [aviso de aprobación\ny Administrador]
+
+note "Si el envío de la factura falla tras emitirla,\nla factura sigue emitida con el mismo número\ny el reintento no la reemite (UI-13)." as N1
+@enduml

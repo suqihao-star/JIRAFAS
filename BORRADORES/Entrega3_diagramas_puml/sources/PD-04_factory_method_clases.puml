@@ -1,0 +1,62 @@
+@startuml PD-04_factory_method_clases
+title PD-04 Factory Method - Canales de envío de comunicaciones
+skinparam classAttributeIconSize 0
+
+class Comunicacion <<Client>> {
+  - tipo : TipoComunicacion
+  - canal : CanalComunicacion
+  - estado : EstadoComunicacion
+  - numeroIntento : Integer
+  + enviar() : void
+  + registrarResultado(resultado : String) : void
+}
+
+abstract class FabricaCanal <<Creator>> {
+  + {abstract} crearCanal() : CanalEnvio
+  + enviar(c : Comunicacion) : Boolean
+}
+
+class FabricaCanalEmail <<ConcreteCreator>> {
+  + crearCanal() : CanalEnvio
+}
+
+class FabricaCanalWhatsApp <<ConcreteCreator>> {
+  + crearCanal() : CanalEnvio
+}
+
+interface CanalEnvio <<Product>> {
+  + enviar(c : Comunicacion) : Boolean
+}
+
+class CanalEmail <<ConcreteProduct>> {
+  + enviar(c : Comunicacion) : Boolean
+}
+
+class CanalWhatsApp <<ConcreteProduct>> {
+  + enviar(c : Comunicacion) : Boolean
+}
+
+Comunicacion "0..*" --> "1" FabricaCanal : fabrica
+FabricaCanal <|-- FabricaCanalEmail
+FabricaCanal <|-- FabricaCanalWhatsApp
+FabricaCanal ..> CanalEnvio : crea
+CanalEnvio <|.. CanalEmail
+CanalEnvio <|.. CanalWhatsApp
+FabricaCanalEmail ..> CanalEmail : crearCanal()
+FabricaCanalWhatsApp ..> CanalWhatsApp : crearCanal()
+
+note right of FabricaCanal
+  enviar(c):
+    canal = crearCanal()
+    return canal.enviar(c)
+end note
+note bottom of CanalWhatsApp
+  Envío simulado (FR-46).
+  Solo si el contacto tiene
+  consentimientoWhatsApp.
+end note
+note bottom of CanalEmail
+  Es también el Adapter de la librería
+  del proveedor de correo (PD-02, BR-06).
+end note
+@enduml

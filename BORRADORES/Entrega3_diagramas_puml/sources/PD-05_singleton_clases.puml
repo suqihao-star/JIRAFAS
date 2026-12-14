@@ -1,0 +1,48 @@
+@startuml PD-05_singleton_clases
+title PD-05 Singleton - Configuración del sistema
+skinparam classAttributeIconSize 0
+
+class ConfiguracionSistema <<Singleton>> {
+  - {static} instancia : ConfiguracionSistema
+  - datosEmisor : String
+  - umbralDescuento : Decimal
+  - umbralImporteAlto : Decimal
+  - vencimientoGeneralDias : Integer
+  - diasRecordatorioPrevio : Integer = 3
+  - diasRecordatorioVencimiento : Integer = 5
+  - frecuenciaAvisoImpagoDias : Integer = 2
+  - funcionesInteligentesActivas : Boolean
+  - dominioCorporativo : String
+  - diasConservacionInformes : Integer
+  - ConfiguracionSistema()
+  + {static} obtenerInstancia() : ConfiguracionSistema
+  + recargar() : void
+  + validar() : Boolean
+  + admiteCorreo(correo : String) : Boolean
+}
+
+class SolicitudDescuento {
+  + superaUmbral() : Boolean
+}
+class Factura {
+  + detectarCausaRetencion() : String
+}
+class Administrador {
+  + invitarUsuario(correo : String, rol : String) : Usuario
+}
+class Superadministrador {
+  + modificarConfiguracion(c : ConfiguracionSistema) : void
+}
+
+SolicitudDescuento ..> ConfiguracionSistema : umbralDescuento
+Factura ..> ConfiguracionSistema : umbralImporteAlto
+Administrador ..> ConfiguracionSistema : admiteCorreo()
+Superadministrador ..> ConfiguracionSistema : modificar y recargar()
+
+note right of ConfiguracionSistema
+  El constructor es privado: la única forma
+  de obtenerla es obtenerInstancia().
+  Los valores se cargan de la tabla de una
+  sola fila CONFIGURACION_SISTEMA.
+end note
+@enduml

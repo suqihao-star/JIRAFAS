@@ -1,0 +1,83 @@
+@startuml NAV-04_navegacion_administracion
+title NAV-04 Navegación: informes, administración y sistema (CU-06, 08, 09, 13, 22, 24, 26, 27, 28, 31, 33 a 36)
+hide empty description
+left to right direction
+skinparam state {
+  BackgroundColor<<otro diagrama>> #FFFFFF
+}
+
+state "menú lateral\n(NAV-01)" as MENU <<choice>>
+
+state "UI-19 Informes" as UI19
+UI19 : Generar informe / muestra el resultado (solo clientes asignados al Usuario operativo)
+UI19 : Exportar CSV o PDF / lo añade a «Informes generados»
+UI19 : Descargar [disponible] / enlace autenticado que caduca a la hora
+UI19 : Regenerar [expirado] / lo genera de nuevo
+
+state "UI-10 Bandeja de aprobaciones" as UI10
+UI10 : seleccionar solicitud / muestra su detalle
+UI10 : Aprobar [solicitud propia] / no permitido (BR-12)
+UI10 : Rechazar o Aprobar con condición [sin motivo] / el motivo es obligatorio
+UI10 : Aprobar, Aprobar con condición o Rechazar [motivo válido] / decisión registrada
+UI10 : Escalar al Superadministrador [supera el umbral] / pasa a «Escaladas»
+UI10 : Solicitar información [factura retenida] / la pide al solicitante
+
+state "UI-20 Dashboard financiero" as UI20
+UI20 : seleccionar indicador / muestra su desglose
+UI20 : Volver al resumen / vuelve a los indicadores
+
+state "UI-21 Objetivos y centros de coste" as UI21
+UI21 : Modificar y Confirmar / nuevo valor del objetivo
+UI21 : + Nuevo centro o proyecto, Renombrar o Desactivar / lo actualiza
+UI21 : Eliminar [tiene clientes asociados] / no se permite; se puede desactivar
+
+state "UI-22 Configuración de alertas" as UI22
+UI22 : Nueva alerta o Editar / abre el formulario
+UI22 : Confirmar [valor no entero o no positivo] / error en el campo
+UI22 : Confirmar [valor válido] / alerta guardada
+UI22 : Cancelar / cierra el formulario
+
+state "UI-23 Plantillas de comunicación" as UI23
+UI23 : Previsualizar [variable inexistente] / señala la variable no válida
+UI23 : Guardar nueva versión [variables válidas] / nueva versión vigente
+UI23 : + Otro idioma / crea una plantilla nueva
+
+state "UI-24 Usuarios y asignación de clientes" as UI24
+UI24 : Enviar invitación [correo fuera del dominio corporativo] / error en el campo
+UI24 : Enviar invitación [correo válido] / usuario INVITADO
+UI24 : Cambiar rol, Desactivar o Reenviar invitación / actualiza el usuario
+UI24 : Reasignar / sus clientes y tareas pasan al nuevo responsable
+
+state "UI-26 Monitorización" as UI26
+UI26 : Actualizar / recarga el estado
+UI26 : Ver detalle / muestra el error de integración
+
+state "UI-27 Registro de auditoría" as UI27
+UI27 : filtrar y seleccionar evento / muestra valores anterior y nuevo
+UI27 : Ver historial de esta entidad / filtra por la entidad
+
+state "UI-28 Configuración del sistema" as UI28
+UI28 : pestañas «Facturación y tarifas» y «Recordatorios e IA» / cambia de pestaña
+UI28 : Eliminar serie [con facturas emitidas] / no se permite
+UI28 : Guardar cambios [datos válidos] / se aplican solo a facturas futuras (BR-11)
+
+state "UI-03 Trabajo diario (NAV-02)" as X03 <<otro diagrama>>
+state "UI-18 Notificaciones (NAV-03)" as X18 <<otro diagrama>>
+
+[*] --> MENU
+MENU --> UI19 : [Informes]
+MENU --> UI10 : [Aprobaciones y Administrador]
+MENU --> UI20 : [Dashboard y Administrador]
+MENU --> UI21 : [Objetivos y Administrador]
+MENU --> UI22 : [Alertas y Administrador]
+MENU --> UI23 : [Plantillas y Administrador]
+MENU --> UI24 : [Usuarios y Administrador]
+MENU --> UI26 : [Monitorización y Administrador]
+MENU --> UI27 : [Auditoría y Superadministrador]
+MENU --> UI28 : [Configuración y Superadministrador]
+
+X03 --> UI10 : Ver (aprobación pendiente)\n[Administrador]
+X18 --> UI10 : Abrir [aviso de aprobación\ny Administrador]
+
+note "«Administrador» en una condición incluye también al Superadministrador.\nEstas pantallas no tienen enlaces entre sí: se cambia de una a otra\ncon el menú lateral (NAV-01)." as N1
+@enduml

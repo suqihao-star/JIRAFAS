@@ -1,0 +1,86 @@
+@startuml NAV-02_navegacion_clientes
+title NAV-02 Navegación: trabajo diario y clientes (CU-01, 03, 04, 05, 07, 15, 29, 32)
+hide empty description
+skinparam state {
+  BackgroundColor<<diálogo>> #FFF6D5
+  BackgroundColor<<otro diagrama>> #FFFFFF
+}
+
+state "UI-03 Trabajo diario" as UI03
+UI03 : Actualizar / recarga los bloques
+
+state "UI-04 Clientes (búsqueda y listado)" as UI04
+UI04 : Buscar o filtrar / actualiza el listado
+UI04 : Guardar filtro / lo añade a «Filtros guardados»
+UI04 : ★ / marca o desmarca favorito
+
+state "UI-05 Ficha de cliente" as UI05
+UI05 : + Añadir contacto, + Añadir tarea, + etiqueta / se añade en la ficha
+UI05 : Completar tarea / la tarea sale de pendientes
+
+state "UI-06 Formulario de cliente\n(alta y edición)" as UI06
+UI06 : Guardar cliente [correo con formato no válido] / error en el campo
+UI06 : Guardar cliente [ya existe un cliente con ese NIF] / aviso; no se fusiona nada
+
+state "UI-07 Importar CSV" as UI07 {
+  state "1. Subir archivo" as P1
+  state "2. Previsualizar y corregir" as P2
+  P2 : Corregir, Excluir o Marcar como actualización / recalcula los totales
+  state "3. Confirmar" as P3
+  state "4. Resumen" as P4
+  [*] --> P1
+  P1 --> P2 : archivo cargado
+  P2 --> P2 : Ir a la confirmación [quedan filas con error]\n/ no avanza y señala las filas
+  P2 --> P3 : Ir a la confirmación\n[sin filas con error]
+  P3 --> P4 : Confirmar / crea y actualiza clientes
+}
+
+state "UI-08 Baja o pausa\nde suscripción" as UI08 <<diálogo>>
+UI08 : Confirmar [faltan fecha de efecto o motivo] / error en el campo
+state "UI-09 Solicitar descuento" as UI09 <<diálogo>>
+UI09 : Enviar solicitud [faltan datos obligatorios] / error en el campo
+state "UI-25 Acción masiva" as UI25 <<diálogo>>
+UI25 : Confirmar acción [el número escrito no coincide con los afectados] / no se aplica
+
+state "UI-10 Aprobaciones (NAV-04)" as X10 <<otro diagrama>>
+state "UI-12 Borrador de factura (NAV-03)" as X12 <<otro diagrama>>
+state "UI-14 Detalle de factura (NAV-03)" as X14 <<otro diagrama>>
+state "UI-16 Cobros y conciliación (NAV-03)" as X16 <<otro diagrama>>
+state "UI-17 Incidencias (NAV-03)" as X17 <<otro diagrama>>
+
+[*] --> UI03 : tras iniciar sesión (NAV-01)
+
+UI03 --> X14 : Abrir (factura que vence o vencida)
+UI03 --> X16 : Conciliar (pago pendiente)
+UI03 --> X17 : Ver incidencia (problema de entrega)
+UI03 --> X10 : Ver (aprobación pendiente)\n[Administrador]
+UI03 --> UI05 : Abrir cliente (tarea)
+
+UI04 --> UI05 : seleccionar un cliente
+UI04 --> UI06 : Añadir cliente
+UI04 --> UI07 : Importar CSV
+UI04 --> UI25 : Acción masiva\n[Administrador y al menos\nun cliente seleccionado]
+
+UI05 --> UI06 : Editar
+UI05 --> UI08 : Baja o pausa
+UI05 --> UI09 : Solicitar descuento
+UI05 --> X17 : Crear incidencia
+UI05 --> X12 : Nueva factura puntual
+
+UI06 --> UI05 : Guardar cliente [datos válidos]\n/ excepción con efecto económico\nqueda pendiente de aprobación
+UI06 --> UI05 : Abrir ficha existente\n[NIF duplicado]
+UI06 --> UI04 : Cancelar [alta]
+UI06 --> UI05 : Cancelar [edición]
+
+UI07 --> UI04 : Cancelar importación
+P4 --> UI04 : Volver a Clientes
+
+UI08 --> UI05 : Confirmar [datos completos]\n/ suscripción PAUSADA o de BAJA
+UI08 --> UI05 : Cancelar
+UI09 --> UI05 : Enviar solicitud [datos completos]\n/ solicitud PENDIENTE (revisión especial\nsi supera el umbral)
+UI09 --> UI05 : Cancelar
+UI25 --> UI04 : Confirmar acción [número correcto]\n/ se aplica, o queda pendiente de\naprobación si es de alto impacto
+UI25 --> UI04 : Cancelar
+
+note "UI-04 se abre desde el menú lateral (NAV-01).\nLos diálogos (en amarillo) se abren sobre su pantalla\nde origen y al cerrarse vuelven a ella." as N1
+@enduml
