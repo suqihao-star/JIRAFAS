@@ -119,7 +119,7 @@ node --test
 `npm test` hace lo mismo.
 
 ## 3. Uso de herramientas de IA
-- **Herramienta:** Claude Code, un asistente de programación que trabaja sobre los archivos del repositorio en local, sin subir nada a GitHub.
+- **Herramienta:** Claude Code, un asistente de programación que trabaja sobre los archivos del repositorio en local, sin subir nada a GitHub. Tambien se usó figma como referencia. 
 - **Tareas delegadas:**
   - Leer los borradores del grupo (diagrama de clases y secuencias de la Entrega 2 actualizada, `PatronesDiseno.md`, casos de uso y requisitos).
   - Escribir el dominio, las fachadas y el almacenamiento a partir del prototipo `prototipos/web`, separando las capas.
