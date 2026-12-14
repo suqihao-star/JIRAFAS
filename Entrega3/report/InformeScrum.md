@@ -74,5 +74,5 @@ Etiquetas usadas en la Entrega 2: diagrama, documentación, revisión, gestión.
 - Resultados conseguidos: se han terminado el diseño de la interfaz (28 pantallas con bocetos y navegación), los patrones de diseño (8 aplicaciones), el manual de usuario y la implementación opcional; se ha revisado el informe de la Entrega 2 y se han aceptado las alegaciones
 - Problemas encontrados: poco tiempo para la realización de la entrega3, sin embargo nos hemos sabido adaptar y nos ha dado tiempo a todo
 - Qué ha funcionado bien: El reparto de tareas fue correcto para la implementacion de una entrega3 coherente y validada por los miembros del equipo 
-- Qué debería mejorarse: 
+- Qué debería mejorarse: Podria valorarse una mejora en la implementacion opcional.
 - Acciones de mejora y trabajo pendiente: validar los bocetos con usuarios de TurbineH; aplicar la identidad visual corporativa cuando el cliente la facilite; mantener las puestas en común con todo el equipo en las siguientes entregas.
