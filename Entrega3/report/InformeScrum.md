@@ -60,7 +60,7 @@ Las tareas están en el tablero de Trello con responsable, milestone, prioridad,
 | Sprint | Problema o riesgo | Impacto | Solución aplicada | Estado |
 |---|---|---|---|---|
 | Entrega 3 | El informe de la Entrega 2 marcaba como ausentes cosas que sí estaban entregadas | Perdida de información que si estaba | Se revisó punto por punto con las páginas del informe final y se enviaron alegaciones al profesor | Resuelto |
-| Entrega 3 | Los patrones cambian el diagrama de clases de la Entrega 2 | Riesgo de incoherencia entre el diagrama general, los bloques y los fragmentos de los patrones | Se actualizó todo en entrega2_updated/ y se comprobó que los bloques y los fragmentos coinciden con el diagrama general | resuelto |
+| Entrega 3 | Los patrones cambian el diagrama de clases de la Entrega 2 | Riesgo de incoherencia entre el diagrama general, los bloques y los fragmentos de los patrones | Se actualizó todo en entrega2_updated/ y se comprobó que los bloques y los fragmentos coinciden con el diagrama general | Resuelto |
 
 ## 6. Revisión y retrospectiva
 - Resultados conseguidos: se han terminado el diseño de la interfaz (28 pantallas con bocetos y navegación), los patrones de diseño (8 aplicaciones), el manual de usuario y la implementación opcional.
