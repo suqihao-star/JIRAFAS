@@ -1,8 +1,8 @@
 # Entrega 3 — Diseño de la interfaz y documentación
 Análisis y Diseño de Aplicaciones · Grupo A · 2026–2027 · Turbine
 
-**Equipo:** [nombre]  
-**Fecha prevista:** 11/12/2026
+**Equipo:** Jirafas
+**Fecha prevista:** 14/12/2026
 
 ## Organización propuesta
 - `report/`: documentos Markdown y sus versiones PDF finales (el PDF del informe Scrum es obligatorio según §4.6 de la guía).
