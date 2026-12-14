@@ -1,0 +1,27 @@
+@startuml PD-07_command_secuencia
+title PD-07 Command - Reasignar clientes con fallo a mitad (CU-32 FE-3)
+autonumber
+actor Administrador as AD
+participant ":EjecutorAccionesMasivas" as EX
+participant "a : ReasignarClientes" as A
+participant "c1 : Cliente" as C1
+participant "c2 : Cliente" as C2
+
+AD -> EX ++ : ejecutar(a)
+EX -> A ++ : mostrarAlcance()
+return 2
+ref over AD, EX : el Administrador confirma el alcance en UI-25\n(«se modificarán 2 clientes»)
+EX -> A ++ : confirmar()
+A -> C1 ++ : cambiarResponsable(nuevoResponsable)
+return
+A -> C2 ++ : cambiarResponsable(nuevoResponsable)
+return falla
+return fallo
+note over EX : FE-3: la ejecución falla a mitad, así que se deshace lo aplicado
+EX -> A ++ : revertir()
+A -> C1 ++ : cambiarResponsable(responsable anterior)
+return
+note right of A : c2 no se toca: su cambio no llegó a aplicarse
+return
+return error; ningún cliente queda modificado
+@enduml

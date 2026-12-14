@@ -1,0 +1,20 @@
+@startuml PD-08_strategy_secuencia
+title PD-08 Strategy - Alta con excepción «primer mes gratis» aprobada
+autonumber
+participant ":FachadaFacturacion" as FF
+participant "s : Suscripcion" as S
+participant "p : PrimerMesGratis" as P
+
+note over FF, S
+  Al aprobarse la excepción comercial (CU-01 FA-4, CU-08),
+  la suscripción recibe su política con asignarPolitica(p).
+end note
+FF -> S ++ : calcularProrrateo(periodo)
+S -> P ++ : calcularImporte(s, periodo)
+return 0,00
+return 0,00
+note right of FF
+  Sin excepción, la política es ProrrateoEstandar
+  y el mismo mensaje devuelve el importe proporcional.
+end note
+@enduml
