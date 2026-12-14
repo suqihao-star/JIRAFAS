@@ -17,9 +17,9 @@
 | Fecha | Hora de inicio | Duración o fin | Participantes | Temas | Acuerdos |
 |---|---|---|---|---|---|
 | 07/12/2026 | 17:00 | 15 min | Todos los integrantes  | Planificacion de la entrega3 | Reparto: interfaz, patrones, manual, informe Scrum; orden de trabajo |
-| 10/12/2026 | 08:45 | 1h:45 min | Todos los integrantes | Presentacion de los trabajos realizados para su puesta en comun con todo el equipo | Terminar las tareas pendientes para su puesta en comun |
+| 10/12/2026 | 08:45 | 1h 45 min | Todos los integrantes | Presentacion de los trabajos realizados para su puesta en comun con todo el equipo | Terminar las tareas pendientes para su puesta en comun |
 | 13/12/2026 | 19:00 | 20 min | Todos los integrantes | Presentación y validación de las tareas pendientes | Subir al GitHub las tareas repartidas |
-| 14/12/2026 | 10:00 | 20 mim | Todos los integrantes | Sprint Review y Retrospective; revisión final del repositorio | Entrega el 14/12 |
+| 14/12/2026 | 10:00 | 20 min | Todos los integrantes | Sprint Review y Retrospective; revisión final del repositorio | Entrega el 14/12 |
 
 ## 3. Estado del Product Backlog y tablero
 En Trello aparecen siglas en lugar de nombres: PFC = Pablo Fernández Carabantes, E = Carlos «Emérito» López Lovera, JC = Juan Romero Cobos, LS = Laura Santiago Medina, AR = Andrés Felipe Jaramillo Ranzini, SQ = Su Qihao, PC = Pablo Roldán Coll, PR = Pablo Ferreiro Romero.
@@ -37,10 +37,7 @@ En Trello aparecen siglas en lugar de nombres: PFC = Pablo Fernández Carabantes
 ## 4. Información de las tareas
 Las tareas están en el tablero de Trello con responsable, milestone, prioridad, etiqueta de tipo y estado. Esta tabla las resume.
 
-<!--
-He puesto las tareas de la Entrega 3. Rellena responsables y estado y quita o añade filas según vuestro tablero.
-Etiquetas usadas en la Entrega 2: diagrama, documentación, revisión, gestión.
--->
+
 | Tarea | Responsable | Milestone | Prioridad | Etiqueta de tipo | Descripción si necesaria | Estado |
 |---|---|---|---|---|---|---|
 | Revisar el informe de la Entrega 2 | Todos los integrantes | Entrega 3 | Alta | revisión | Comprobación punto por punto del informe contra lo entregado | COMPLETADO |
@@ -60,14 +57,13 @@ Etiquetas usadas en la Entrega 2: diagrama, documentación, revisión, gestión.
 
 
 ## 5. Problemas y riesgos
-<!-- Revisa estos ejemplos: deja los que hayan pasado de verdad y añade los vuestros. -->
 | Sprint | Problema o riesgo | Impacto | Solución aplicada | Estado |
 |---|---|---|---|---|
-| Entrega 3 | El informe de la Entrega 2 marcaba como ausentes cosas que sí estaban entregadas | Perdida de información que si estaba realmente | Se revisó punto por punto con las páginas del informe final y se enviaron alegaciones al profesor | Resuelto |
-| Entrega 3 | Los patrones cambian el diagrama de clases de la Entrega 2 | Riesgo de incoherencia entre el diagrama general, los bloques y los fragmentos de los patrones | Se actualizó todo en entrega2_updated/ y se comprobó que los bloques y los fragmentos coinciden con el diagrama general | Resulto |
+| Entrega 3 | El informe de la Entrega 2 marcaba como ausentes cosas que sí estaban entregadas | Perdida de información que si estaba | Se revisó punto por punto con las páginas del informe final y se enviaron alegaciones al profesor | Resuelto |
+| Entrega 3 | Los patrones cambian el diagrama de clases de la Entrega 2 | Riesgo de incoherencia entre el diagrama general, los bloques y los fragmentos de los patrones | Se actualizó todo en entrega2_updated/ y se comprobó que los bloques y los fragmentos coinciden con el diagrama general | resuelto |
 
 ## 6. Revisión y retrospectiva
-- Resultados conseguidos: se han terminado el diseño de la interfaz (28 pantallas con bocetos y navegación), los patrones de diseño (8 aplicaciones), el manual de usuario y la implementación opcional; se ha revisado el informe de la Entrega 2 y se han aceptado las alegaciones
+- Resultados conseguidos: se han terminado el diseño de la interfaz (28 pantallas con bocetos y navegación), los patrones de diseño (8 aplicaciones), el manual de usuario y la implementación opcional.
 - Problemas encontrados: poco tiempo para la realización de la entrega3, sin embargo nos hemos sabido adaptar y nos ha dado tiempo a todo
 - Qué ha funcionado bien: El reparto de tareas fue correcto para la implementacion de una entrega3 coherente y validada por los miembros del equipo 
 - Qué debería mejorarse: Podria valorarse una mejora en la implementacion opcional.
