@@ -95,6 +95,9 @@ Los datos de demostración reproducen los bocetos, con fecha 08/12/2026:
 - La excepción «primer mes gratis» de Bruma pendiente de aprobación.
 - Un pago de Stripe sin referencia y un pago de Revolut con una referencia ambigua.
 
+
+Las exclusiones se encuentran en el apartado 5.
+
 ## 2. Código e instrucciones de ejecución
 - **Código:** carpeta [`implementacion/`](../implementacion/). La estructura de carpetas y el archivo de cada clase están en su [README](../implementacion/README.md).
 - **Dependencias:** ninguna. Para la web basta un navegador actual. Para las pruebas hace falta Node.js 20 o superior, y no hay que instalar paquetes.
