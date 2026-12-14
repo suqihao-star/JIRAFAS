@@ -1,0 +1,45 @@
+@startuml navegacion_clientes
+title Modelo de navegación: clientes, suscripciones y acciones masivas
+hide empty description
+
+state "UI-04 Clientes" as UI04
+state "UI-05 Ficha de cliente" as UI05
+state "UI-06 Formulario de cliente" as UI06
+state "UI-07 Importar CSV" as UI07
+state "UI-08 Baja o pausa (diálogo)" as UI08
+state "UI-09 Solicitar descuento (diálogo)" as UI09
+state "UI-25 Acción masiva (diálogo)" as UI25
+state "UI-12 Borrador de factura" as UI12
+state "UI-17 Incidencias" as UI17
+state "UI-11 Facturas" as UI11
+
+[*] --> UI04
+UI04 --> UI05 : Seleccionar cliente [asignado o Administrador]
+UI04 --> UI04 : Seleccionar cliente [no asignado] / acceso denegado
+UI04 --> UI06 : Añadir cliente
+UI04 --> UI07 : Importar CSV
+UI04 --> UI25 : Acción masiva [Administrador, selección no vacía]
+UI25 --> UI04 : Confirmar acción / resumen
+UI25 --> UI04 : Cancelar
+
+UI06 --> UI05 : Guardar cliente [datos válidos]
+UI06 --> UI06 : Guardar [datos inválidos] / marcar campos
+UI06 --> UI05 : Abrir ficha existente [posible duplicado]
+UI06 --> UI04 : Cancelar (alta)
+UI06 --> UI05 : Cancelar (edición)
+UI07 --> UI07 : Subir, previsualizar y corregir\n[archivo inválido o filas con error] / mensajes
+UI07 --> UI04 : Confirmar / resumen de la importación
+UI07 --> UI04 : Cancelar importación
+UI05 --> UI06 : Editar
+UI05 --> UI08 : Baja o pausa
+UI08 --> UI05 : Confirmar [fecha válida]
+UI08 --> UI08 : Confirmar [fecha inválida] / error
+UI08 --> UI05 : Cancelar
+UI05 --> UI09 : Solicitar descuento
+UI09 --> UI05 : Enviar solicitud [datos completos]
+UI09 --> UI05 : Cancelar
+UI05 --> UI12 : Nueva factura puntual [datos fiscales completos]
+UI05 --> UI17 : Crear incidencia
+UI05 --> UI11 : Pestaña Facturas / abrir factura
+UI05 --> UI04 : Volver
+@enduml
