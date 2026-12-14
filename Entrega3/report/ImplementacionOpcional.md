@@ -3,7 +3,7 @@
 **Proyecto:** TurbineH (Turbine) · **Grupo:** Jirafas · **Entrega 3**  
 **Código:** [`implementacion/`](../implementacion/) · **Instrucciones:** [`implementacion/README.md`](../implementacion/README.md)
 
-La implementación convierte los prototipos en una aplicación que funciona. Tiene las 28 pantallas de [`DisenoInterfaz.md`](DisenoInterfaz.md), las clases del diagrama de clases de la Entrega 2 actualizada y los ocho patrones de [`PatronesDiseno.md`](PatronesDiseno.md). El prototipo de `prototipos/web` no se ha cambiado; sigue siendo el prototipo del que habla el diseño de la interfaz. La implementación reutiliza su hoja de estilos y su aspecto. No sustituye a los artefactos obligatorios.
+La implementación convierte los prototipos en una aplicación que funciona. Tiene las 28 pantallas de [`DisenoInterfaz.md`](DisenoInterfaz.md), las clases del diagrama de clases de la Entrega 2 actualizada y los ocho patrones de [`PatronesDiseno.md`](PatronesDiseno.md). Reutiliza el aspecto del prototipo de `prototipos/web`, que no se ha modificado. No sustituye a los artefactos obligatorios.
 
 ## 1. Alcance
 
@@ -119,7 +119,7 @@ node --test
 `npm test` hace lo mismo.
 
 ## 3. Uso de herramientas de IA
-- **Herramienta:** Claude Code (modelo Claude Opus), un asistente de programación que trabaja sobre los archivos del repositorio en local, sin subir nada a GitHub.
+- **Herramienta:** Claude Code, un asistente de programación que trabaja sobre los archivos del repositorio en local, sin subir nada a GitHub.
 - **Tareas delegadas:**
   - Leer los borradores del grupo (diagrama de clases y secuencias de la Entrega 2 actualizada, `PatronesDiseno.md`, casos de uso y requisitos).
   - Escribir el dominio, las fachadas y el almacenamiento a partir del prototipo `prototipos/web`, separando las capas.
@@ -141,7 +141,7 @@ node --test
   - Flujos completos a través de la interfaz: alta con vista previa, emisión bloqueada y emitida, conciliación, aprobación, y acción masiva con deshacer.
   - Las correcciones que salieron de esas comprobaciones están en el apartado 5.
 
-**Revisión humana:** el grupo reviso el codigo y este documento antes de entregarlos. Se ejecutaron las pruebas, se recorrieron las pantallas dentro de la implementacion con los distintos perfiles. Se comparó con el diagrama de clases.
+**Revisión humana:** el grupo reviso el codigo y este documento antes de entregarlos. Se ejecutaron las pruebas, se recorrieron las pantallas dentro de la implementacion con los distintos perfiles. Se comparó con el diagrama de clases. Tambien se comprobó que siguiera las pantallas del prototipo.
 
 ## 4. Coherencia y validación
 La salida completa de la última ejecución está en [`implementacion/evidencias/resultado_pruebas.txt`](../implementacion/evidencias/resultado_pruebas.txt): **42 pruebas, 42 correctas y 0 fallos**. Hay una captura de cada pantalla, en el estado que la explica, en [`implementacion/evidencias/web/`](../implementacion/evidencias/web/) (de `UI-01_…png` a `UI-28_…png`). También hay una captura de la pantalla de permiso denegado para el operativo.
