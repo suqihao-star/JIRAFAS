@@ -4,7 +4,7 @@ Esta carpeta contiene los artefactos de la Entrega 2 que cambian por la aplicaci
 
 ## Diagrama de clases
 
-Archivos: `diagrama_clases.puml` (completo) y `diagrama_clases_bloque_A.puml` a `diagrama_clases_bloque_F.puml`. Imágenes en `img/`.
+Archivos: `diagrama_clases.puml` (completo) y `diagrama_clases_bloque_A.puml` a `diagrama_clases_bloque_F.puml`. 
 
 | Bloque | Cambio | Patrón |
 |---|---|---|
