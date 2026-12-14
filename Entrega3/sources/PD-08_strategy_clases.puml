@@ -1,0 +1,35 @@
+@startuml PD-08_strategy_clases
+title PD-08 Strategy - Importe del primer periodo de una suscripción
+skinparam classAttributeIconSize 0
+class Suscripcion <<Context>> {
+  - precioVigente : Decimal
+  - fechaInicio : Fecha
+  + asignarPolitica(p : PoliticaPrimerPeriodo) : void
+  + calcularProrrateo(periodo : String) : Decimal
+}
+
+interface PoliticaPrimerPeriodo <<Strategy>> {
+  + calcularImporte(s : Suscripcion, periodo : String) : Decimal
+}
+
+class ProrrateoEstandar <<ConcreteStrategy>> {
+  + calcularImporte(s : Suscripcion, periodo : String) : Decimal
+}
+
+class SinProrrateo <<ConcreteStrategy>> {
+  + calcularImporte(s : Suscripcion, periodo : String) : Decimal
+}
+
+class PrimerMesGratis <<ConcreteStrategy>> {
+  + calcularImporte(s : Suscripcion, periodo : String) : Decimal
+}
+class ExcepcionComercial {
+  - tipo : TipoExcepcion
+  - aprobada : Boolean
+}
+Suscripcion "0..*" --> "1" PoliticaPrimerPeriodo : politica
+PoliticaPrimerPeriodo <|.. ProrrateoEstandar
+PoliticaPrimerPeriodo <|.. SinProrrateo
+PoliticaPrimerPeriodo <|.. PrimerMesGratis
+ExcepcionComercial ..> PoliticaPrimerPeriodo : determina
+@enduml
