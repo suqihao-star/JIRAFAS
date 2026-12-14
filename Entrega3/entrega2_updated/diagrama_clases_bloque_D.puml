@@ -1,0 +1,213 @@
+@startuml diagrama_clases_bloque_D
+title Diagrama de clases · Bloque D - Cobros y comunicaciones
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+package "Bloque D - Cobros y comunicaciones" {
+  interface SistemaPagos {
+    + consultarPagos(desde : FechaHora) : List<MovimientoCobro>
+  }
+  interface CanalEnvio {
+    + enviar(c : Comunicacion) : Boolean
+  }
+  class MovimientoCobro {
+    - fuente : FuenteCobro
+    - idExterno : String
+    - importe : Decimal
+    - fecha : FechaHora
+    - moneda : String
+    - concepto : String
+    - referencia : String
+    - estado : EstadoMovimiento
+    + esDuplicado() : Boolean
+  }
+
+  class Conciliacion {
+    - importeAsignado : Decimal
+    - tipo : TipoConciliacion
+    - regla : String
+    - fecha : FechaHora
+    - revertida : Boolean
+    - fechaReversion : FechaHora
+    - motivoReversion : String
+    + revertir(motivo : String) : void
+  }
+
+  class Comunicacion {
+    - tipo : TipoComunicacion
+    - canal : CanalComunicacion
+    - idioma : String
+    - estado : EstadoComunicacion
+    - fechaEnvio : FechaHora
+    - numeroIntento : Integer
+    - correoDestinatario : String
+    + enviar() : void
+    + registrarResultado(resultado : String) : void
+    + reenviar(c : Contacto) : Comunicacion
+  }
+  note bottom of Comunicacion
+    Cada intento, reenvío o canal es una Comunicacion:
+    el historial queda en la factura (FR-46, CU-18)
+  end note
+  class PlantillaComunicacion {
+    - tipo : TipoComunicacion
+    - idioma : String
+    - version : Integer
+    - asunto : String
+    - contenido : String
+    + previsualizar() : String
+  }
+
+  class SuspensionRecordatorios {
+    - motivo : String
+    - fechaRevision : Fecha
+    - activa : Boolean
+    + reanudar() : void
+  }
+
+  enum FuenteCobro {
+    STRIPE
+    REVOLUT
+    OTRA
+  }
+  enum EstadoMovimiento {
+    PENDIENTE_CONCILIACION
+    PARCIAL
+    CONCILIADO
+  }
+  enum TipoConciliacion {
+    AUTOMATICA
+    MANUAL
+  }
+  enum TipoComunicacion {
+    FACTURA
+    RECORDATORIO_PREVIO
+    VENCIMIENTO
+    AVISO_IMPAGO
+    DISPUTA_RESUELTA
+  }
+  enum CanalComunicacion {
+    EMAIL
+    WHATSAPP_SIMULADO
+  }
+  enum EstadoComunicacion {
+    EN_COLA
+    ENVIADA
+    ENTREGADA
+    REBOTADA
+    FALLIDA
+  }
+  class FachadaCobros <<fachada>> {
+    + notificarCobro(m : MovimientoCobro) : void
+    + ejecutarTarea(tipo : TipoEjecucion) : void
+    + verMovimientosPendientes() : List<MovimientoCobro>
+    + seleccionarMovimiento(idMovimiento : Long) : MovimientoCobro
+    + asociar(m : MovimientoCobro, facturas : List<Factura>, importes : List<Decimal>) : ResultadoOperacion
+    + revertirConciliacion(idConciliacion : Long, motivo : String) : ResultadoOperacion
+    - descartar(m : MovimientoCobro) : void
+    - buscarFacturaPorReferencia(referencia : String) : Factura
+    - obtenerPersonaDesignada() : Usuario
+    - filtrarPorAmbitoAutorizado(u : Usuario, elementos : List<Object>) : List<Object>
+    - comprobarAsignacion(u : Usuario, c : Cliente) : Boolean
+    - validarImportes(m : MovimientoCobro, facturas : List<Factura>, importes : List<Decimal>) : Boolean
+    - registrarDiferenciaPendiente(m : MovimientoCobro, f : Factura, diferencia : Decimal) : void
+    - buscarConciliacion(idConciliacion : Long) : Conciliacion
+  }
+
+  class AdaptadorStripe {
+    - api : ClienteApiStripe
+    + consultarPagos(desde : FechaHora) : List<MovimientoCobro>
+    - convertir(cargo : CargoStripe) : MovimientoCobro
+  }
+
+  class AdaptadorRevolut {
+    - api : ClienteApiRevolut
+    + consultarPagos(desde : FechaHora) : List<MovimientoCobro>
+    - convertir(t : TransaccionRevolut) : MovimientoCobro
+  }
+
+  class ClienteApiStripe <<externa>> {
+    + listarCargos(creadoDesde : Long) : List<CargoStripe>
+  }
+
+  class ClienteApiRevolut <<externa>> {
+    + obtenerTransacciones(desde : String) : List<TransaccionRevolut>
+  }
+
+  abstract class FabricaCanal {
+    + {abstract} crearCanal() : CanalEnvio
+    + enviar(c : Comunicacion) : Boolean
+  }
+
+  class FabricaCanalEmail {
+    + crearCanal() : CanalEnvio
+  }
+
+  class FabricaCanalWhatsApp {
+    + crearCanal() : CanalEnvio
+  }
+
+  class CanalEmail {
+    - api : ClienteApiCorreo
+    + enviar(c : Comunicacion) : Boolean
+    + procesarAviso(idComunicacion : Long, estado : String) : void
+    - convertir(c : Comunicacion) : MensajeCorreo
+  }
+
+  class ClienteApiCorreo <<externa>> {
+    + enviarMensaje(m : MensajeCorreo) : String
+  }
+
+  class CanalWhatsApp {
+    + enviar(c : Comunicacion) : Boolean
+  }
+}
+
+class Factura 
+abstract class Usuario 
+class Contacto 
+
+SistemaPagos ..> MovimientoCobro : notifica
+MovimientoCobro "1" -- "0..*" Conciliacion
+Factura "1" -- "0..*" Conciliacion
+Conciliacion "0..*" --> "0..1" Usuario : realizadaPor
+Conciliacion "0..*" --> "0..1" Usuario : revertidaPor
+MovimientoCobro "0..*" --> "0..1" Usuario : asignadoA
+Factura "0..1" -- "0..*" Comunicacion
+Comunicacion "0..*" --> "0..1" Contacto : destinatario
+Comunicacion "0..*" --> "1" PlantillaComunicacion : usa
+Factura "1" -- "0..*" SuspensionRecordatorios
+MovimientoCobro ..> FuenteCobro
+MovimientoCobro ..> EstadoMovimiento
+Conciliacion ..> TipoConciliacion
+Comunicacion ..> TipoComunicacion
+Comunicacion ..> CanalComunicacion
+Comunicacion ..> EstadoComunicacion
+PlantillaComunicacion ..> TipoComunicacion
+' Patrones de diseño (Entrega 3)
+class EventoAuditoria
+class FachadaFacturacion
+class ResultadoOperacion
+abstract class SujetoObservable
+FachadaFacturacion ..> FabricaCanal : envío (CU-18)
+FachadaCobros ..> SistemaPagos
+FachadaCobros ..> MovimientoCobro
+FachadaCobros ..> Conciliacion
+FachadaCobros ..> Factura
+FachadaCobros ..> EventoAuditoria
+FachadaCobros ..> ResultadoOperacion : devuelve
+SistemaPagos <|.. AdaptadorStripe
+SistemaPagos <|.. AdaptadorRevolut
+AdaptadorStripe ..> ClienteApiStripe : traduce
+AdaptadorRevolut ..> ClienteApiRevolut : traduce
+Comunicacion "0..*" --> "1" FabricaCanal : fabrica
+FabricaCanal <|-- FabricaCanalEmail
+FabricaCanal <|-- FabricaCanalWhatsApp
+FabricaCanal ..> CanalEnvio : crea
+CanalEnvio <|.. CanalEmail
+CanalEnvio <|.. CanalWhatsApp
+FabricaCanalEmail ..> CanalEmail : crearCanal()
+FabricaCanalWhatsApp ..> CanalWhatsApp : crearCanal()
+CanalEmail ..> ClienteApiCorreo : traduce
+CanalEmail ..> Comunicacion : registra el aviso
+SujetoObservable <|-- Comunicacion
+@enduml
