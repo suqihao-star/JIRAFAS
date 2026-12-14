@@ -1,7 +1,7 @@
 # TurbineH - PROTOTIPO WEB INTERACTIVO
 
-Prototipo interactivo construido a partir de los bocetos de la Entrega 3 (UI-01 a UI-28 y la versión móvil de UI-03). Está hecho en HTML, CSS y JavaScript, sin dependencias ni servidor. Sirve para recorrer las pantallas con datos de ejemplo; no es la implementación. La implementación opcional, con las capas, las clases del diseño, los patrones y las pruebas, está en implementacion/ y se describe en report/ImplementacionOpcional.md.
-## Cómo abrirla
+Prototipo interactivo construido a partir de los bocetos de la Entrega 3 (UI-01 a UI-28 y la versión móvil de UI-03), en HTML, CSS y JavaScript, sin dependencias ni servidor. Sirve para recorrer las pantallas con datos de ejemplo.
+No es la implementación. Aquí las reglas de negocio están todas juntas en `js/store.js`, sin seguir el diagrama de clases y sin pruebas. La implementación opcional (`implementacion/`, descrita en `report/ImplementacionOpcional.md`) separa el código en capas, usa las clases del diagrama de clases y los patrones de diseño, y tiene pruebas automáticas. Reutiliza el aspecto de este prototipo.
 
 Haz doble clic en `web/index.html`, o desde la terminal:
 
